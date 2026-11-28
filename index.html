@@ -6,11 +6,18 @@
 <title>قدرات وتحصيلي</title>
 <meta name="description" content="تطبيق تدريبي تفاعلي لاختباري القدرات والتحصيلي: 1500 سؤال (150 لكل قسم)، 1000 مرحلة متدرجة الصعوبة، اختبار محاكاة كامل، وإحصائيات أداء مفصّلة.">
 <meta name="theme-color" content="#0A1730">
+<link rel="canonical" href="https://qodoraty1app.netlify.app/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://qodoraty1app.netlify.app/">
+<meta property="og:site_name" content="قدرات وتحصيلي">
+<meta property="og:image" content="https://qodoraty1app.netlify.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:title" content="قدرات وتحصيلي">
 <meta property="og:description" content="تدرّب على القدرات والتحصيلي ب1500 سؤال (150 لكل قسم) ومراحل متدرجة وإحصائيات تقدمك.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qodoraty1app.netlify.app/og-image.jpg">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogItmC2K/Ysdin2Kog2YjYqtit2LXZitmE2YoiLCAic2hvcnRfbmFtZSI6ICLZgtiv2LHYp9iqIiwgInN0YXJ0X3VybCI6ICIuIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwQTE3MzAiLCAidGhlbWVfY29sb3IiOiAiIzBBMTczMCIsICJsYW5nIjogImFyIiwgImRpciI6ICJydGwifQ==">
 
@@ -490,6 +497,19 @@
   @media (min-width:700px){ #pathWrap{--node:64px;} .node{font-size:17px;} .path-wrap{max-width:640px;} }
   @media (min-width:1100px){ #pathWrap{--node:68px;} .node{font-size:18px;} }
   .path-glow{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent); -webkit-mask-composite:source-in; mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent); mask-composite:intersect;}
+
+  /* ---------- المتجر: شبكة 4 أعمدة × 25 صفًا ---------- */
+  .store-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:8px; padding:6px 12px 24px;}
+  .p-card{flex-direction:column; align-items:stretch; text-align:center; gap:6px; padding:10px 6px; border-radius:14px;}
+  .p-ic{width:44px; height:44px; margin:0 auto; font-size:24px; border-radius:12px;}
+  .p-body{flex:none; display:flex; flex-direction:column; align-items:center;}
+  .p-kind{font-size:9px; margin-bottom:2px;}
+  .p-title{font-size:11.5px; line-height:1.35; min-height:2.7em; margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .p-desc{display:none;}
+  .p-act{min-width:0; gap:4px;}
+  .p-price{font-size:12.5px;}
+  .p-btn{padding:7px 2px; font-size:11px; border-radius:9px;}
+  @media (min-width:700px){ .store-grid{gap:12px; padding:6px 20px 28px;} .p-card{padding:14px 10px;} .p-ic{width:56px; height:56px; font-size:30px;} .p-title{font-size:13.5px;} .p-kind{font-size:10.5px;} .p-btn{font-size:12.5px; padding:9px 4px;} .p-price{font-size:14px;} }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
@@ -501,7 +521,7 @@
 <noscript><div class="noscript-msg">يحتاج التطبيق إلى تفعيل JavaScript ليعمل.</div></noscript>
 <div id="app">
 
-  <div class="toast" id="toast"><span class="ic" id="toastIcon">🏆</span><div><b id="toastTitle">إنجاز جديد</b><p id="toastDesc"></p></div></div>
+  <div class="toast" id="toast"><span class="ic" id="toastIcon">🏆</span><div style="flex:1"><b id="toastTitle">إنجاز جديد</b><p id="toastDesc"></p></div><span aria-label="إغلاق" style="font-size:15px;opacity:.6;padding:0 4px">✕</span></div>
 
   <!-- ================= HOME ================= -->
   <div class="screen active" id="screenHome">
@@ -2966,15 +2986,6 @@ document.getElementById('googleModalBtn').onclick = async ()=>{
     L ? 'Google blocks sign-in inside embedded apps. Open the app link in Chrome, or sign in with email and password.'
       : 'جوجل تمنع تسجيل الدخول داخل التطبيقات المدمجة. افتح رابط التطبيق في Chrome، أو سجّل بالبريد وكلمة المرور.',
     '⚠️', false);
-  // داخل تطبيق الأندرويد (WebView) لا يستطيع جوجل إعادة المستخدم للتطبيق، فنرشده بدل أن ينتهي بصفحة خطأ
-  if(location.hostname === 'appassets.androidplatform.net' || /;\s*wv\)/.test(navigator.userAgent)){
-    showMessage(
-      L ? 'Use email in the app' : 'سجّل بالبريد داخل التطبيق',
-      L ? 'Google sign-in cannot return to the app. Sign in with email and password here, or open the web version in Chrome to use Google.'
-        : 'تسجيل جوجل لا يستطيع الرجوع إلى التطبيق. سجّل هنا بالبريد وكلمة المرور، أو افتح نسخة الويب في Chrome لتسجّل بجوجل.',
-      'ℹ️', false);
-    return;
-  }
   const gb = document.getElementById('googleModalBtn'), gl = document.getElementById('googleBtnLabel');
   const gOld = gl.textContent;
   const gReset = ()=>{ gb.disabled = false; gl.textContent = gOld; const sp = gb.querySelector('.spin'); if(sp) sp.remove(); };
@@ -3305,7 +3316,7 @@ document.getElementById('themeBtn').onclick = ()=>{
    المتجر: دورات وعناصر رقمية
    (الأسعار والتفعيل من السيرفر؛ التطبيق يعرض فقط)
    ========================================================= */
-let storeProducts = [], ownedSet = new Set(), storeFilter = 'all', storeLoaded = false, _buyBusy = false, storeLimit = 24, lastClaimed = [];
+let storeProducts = [], ownedSet = new Set(), storeFilter = 'all', storeLoaded = false, _buyBusy = false, storeLimit = 1000, lastClaimed = [];
 try{ JSON.parse(localStorage.getItem('qt_owned')||'[]').forEach(x=>ownedSet.add(x)); }catch(e){}
 function kindOf(p){ return p.kind==='course' ? 'course' : (p.sub||'item'); }
 async function loadStore(){
@@ -3360,14 +3371,14 @@ function renderStore(){
       const on = (k==='skin' && state.skinId===p.id) || (k==='avatar' && state.avatarId===p.id);
       btn = `<button class="p-btn ghost" data-act="use" data-id="${admEsc(p.id)}">${on?'مُفعَّل ✓':'تفعيل'}</button>`;
     }
-    return `<div class="p-card"><div class="p-ic">${admEsc(p.icon||'🎁')}</div>
+    return `<div class="p-card" title="${admEsc(p.description||'')}"><div class="p-ic">${admEsc(p.icon||'🎁')}</div>
       <div class="p-body"><span class="p-kind">${kindLbl[k]||'عنصر'}</span><h3 class="p-title">${admEsc(p.title)}</h3><p class="p-desc">${admEsc(p.description||'')}</p></div>
       <div class="p-act">${own?'<div class="p-price" style="color:var(--ok);font-size:12px">✓ مملوك</div>':`<div class="p-price">${admEsc(p.price)} ر.س</div>`}${btn}</div></div>`;
   }).join('');
 }
 document.getElementById('storeChips').onclick = (e)=>{
   const b = e.target.closest('.store-chip'); if(!b) return;
-  playClick(); storeFilter = b.dataset.f; storeLimit = 24;
+  playClick(); storeFilter = b.dataset.f;
   document.querySelectorAll('.store-chip').forEach(x=>x.classList.toggle('active', x===b));
   renderStore();
 };
@@ -4032,8 +4043,11 @@ function showMessage(title, desc, icon, playSound){
   document.getElementById('toastDesc').textContent=desc;
   t.classList.add('show');
   if(playSound!==false) playAchievement();
-  setTimeout(()=>t.classList.remove('show'), 4200);
+  clearTimeout(showMessage._t);
+  showMessage._t = setTimeout(()=>t.classList.remove('show'), 4200);
 }
+// اضغط على الإشعار لإغلاقه فورًا
+(function(){ const t = document.getElementById('toast'); if(t){ t.style.pointerEvents='auto'; t.style.cursor='pointer'; t.setAttribute('role','status'); t.addEventListener('click', ()=>{ clearTimeout(showMessage._t); t.classList.remove('show'); }); } })();
 function showToast(title, desc){ showMessage(title, desc, '🏆', true); }
 
 function countUp(elId, target, suffix){
