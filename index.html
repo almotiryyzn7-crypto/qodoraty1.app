@@ -6,18 +6,18 @@
 <title>قدرات وتحصيلي</title>
 <meta name="description" content="تطبيق تدريبي تفاعلي لاختباري القدرات والتحصيلي: 1500 سؤال (150 لكل قسم)، 1000 مرحلة متدرجة الصعوبة، اختبار محاكاة كامل، وإحصائيات أداء مفصّلة.">
 <meta name="theme-color" content="#0A1730">
-<link rel="canonical" href="https://qodoraty1app.netlify.app/">
+<link rel="canonical" href="https://qodoraty1.com/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://qodoraty1app.netlify.app/">
+<meta property="og:url" content="https://qodoraty1.com/">
 <meta property="og:site_name" content="قدرات وتحصيلي">
-<meta property="og:image" content="https://qodoraty1app.netlify.app/og-image.jpg">
+<meta property="og:image" content="https://qodoraty1.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:title" content="قدرات وتحصيلي">
 <meta property="og:description" content="تدرّب على القدرات والتحصيلي ب1500 سؤال (150 لكل قسم) ومراحل متدرجة وإحصائيات تقدمك.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://qodoraty1app.netlify.app/og-image.jpg">
+<meta name="twitter:image" content="https://qodoraty1.com/og-image.jpg">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogItmC2K/Ysdin2Kog2YjYqtit2LXZitmE2YoiLCAic2hvcnRfbmFtZSI6ICLZgtiv2LHYp9iqIiwgInN0YXJ0X3VybCI6ICIuIiwgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwQTE3MzAiLCAidGhlbWVfY29sb3IiOiAiIzBBMTczMCIsICJsYW5nIjogImFyIiwgImRpciI6ICJydGwifQ==">
 
@@ -510,6 +510,14 @@
   .p-price{font-size:12.5px;}
   .p-btn{padding:7px 2px; font-size:11px; border-radius:9px;}
   @media (min-width:700px){ .store-grid{gap:12px; padding:6px 20px 28px;} .p-card{padding:14px 10px;} .p-ic{width:56px; height:56px; font-size:30px;} .p-title{font-size:13.5px;} .p-kind{font-size:10.5px;} .p-btn{font-size:12.5px; padding:9px 4px;} .p-price{font-size:14px;} }
+.ad-slot{display:none; margin:14px 16px; padding:6px 6px 8px; border-radius:14px; background:rgba(120,120,120,.08); border:1px solid rgba(120,120,120,.14); text-align:center; min-height:90px; overflow:hidden;}
+  .ad-slot.on{display:block;}
+  .ad-slot .ad-lbl{display:block; font-size:10px; color:var(--text-dim); margin-bottom:4px; letter-spacing:.3px;}
+.reward-card{display:flex; align-items:center; gap:12px; margin:14px 16px; padding:12px 14px; border-radius:16px; background:linear-gradient(135deg,rgba(232,184,75,.18),rgba(232,184,75,.06)); border:1px solid rgba(232,184,75,.4);}
+  .reward-card b{font-family:'Cairo'; font-size:14.5px;}
+  .reward-card p{margin:2px 0 0; font-size:12px; color:var(--text-dim); line-height:1.5;}
+  .reward-card .p-btn{padding:10px 16px;}
+  #rewardSim{position:fixed; inset:0; z-index:1200; background:rgba(0,0,0,.85); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:#fff; font-family:'Cairo';}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
@@ -569,6 +577,12 @@
     <div class="section-head"><h2 data-i18n="quickTitle">تدريب سريع بالقسم</h2><span class="hint" id="quickHint" data-i18n="quickHint">3 أسئلة لكل قسم · تتجدد كل 3 دقائق</span></div>
     <div class="quick-grid" id="quickGrid"></div>
 
+    <div class="reward-card hidden" id="rewardCard">
+      <div style="font-size:30px">🎁</div>
+      <div style="flex:1"><b>+10 نقاط مجانًا</b><p>شاهد إعلانًا قصيرًا لتحصل على 10 نقاط XP. اختياري تمامًا.</p></div>
+      <button class="p-btn reward-btn" id="rewardBtn">شاهد</button>
+    </div>
+    <div class="ad-slot" data-ad="home"></div>
     </div><!-- /col-a -->
     <div class="home-col col-b">
     <div class="section-head"><h2 data-i18n="stagesTitle">المراحل</h2></div>
@@ -678,6 +692,7 @@
       <button class="store-chip" data-f="avatar">الصور الشخصية</button>
       <button class="store-chip" data-f="course">الدورات</button>
     </div>
+    <div class="ad-slot" data-ad="store"></div>
     <div class="store-wallet" id="storeWallet"></div>
     <div class="store-grid" id="storeList"></div>
     <div style="text-align:center; padding:0 20px 28px"><button class="p-btn hidden" id="storeMore" style="padding:11px 28px">عرض المزيد</button></div>
@@ -737,6 +752,8 @@
         <div class="result-pill"><div class="v" id="resXp">0</div><div class="l">XP مكتسبة</div></div>
       </div>
     </div>
+    <div style="text-align:center; margin:10px 16px 0"><button class="p-btn reward-btn hidden" id="resRewardBtn" style="padding:10px 18px">🎁 شاهد إعلانًا واحصل على +10 نقاط (اختياري)</button></div>
+    <div class="ad-slot" data-ad="result"></div>
     <div class="review-list" id="reviewList"></div>
     <div class="result-actions">
       <button class="btn-ghost flex" id="resHome">الرئيسية</button>
@@ -3525,6 +3542,109 @@ setTimeout(loadStore, 0);
   window.addEventListener('offline', ()=>{ try{ showToast('لا يوجد اتصال', 'ستعمل التدريبات، أما الدفع وتسجيل الدخول فيحتاجان اتصالًا.'); }catch(e){} });
 })();
 
+
+/* =========================================================
+   الإعلانات (Google AdSense) — على الموقع فقط، وتختفي لمشتركي Plus
+   ضع معرّف الناشر ومعرّفات الوحدات بعد قبول حسابك في AdSense.
+   ========================================================= */
+const ADS = {
+  client: '',                       // مثال: 'ca-pub-1234567890123456'
+  slots: { home: '', result: '', store: '' }   // معرّف كل وحدة إعلانية (رقم)
+};
+function adsEnabled(){
+  return !!ADS.client && !state.plus && /^https?:$/.test(location.protocol) && !IN_WEBVIEW;
+}
+function refreshAds(){
+  const on = adsEnabled();
+  document.querySelectorAll('.ad-slot').forEach(box=>{
+    const key = box.dataset.ad, slot = ADS.slots[key];
+    if(!on || !slot){ box.classList.remove('on'); return; }
+    box.classList.add('on');
+    if(box.dataset.done) return;
+    box.dataset.done = '1';
+    box.innerHTML = '<span class="ad-lbl">إعلان</span><ins class="adsbygoogle" style="display:block" data-ad-client="'+ADS.client+'" data-ad-slot="'+slot+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+    try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+  });
+  if(on && !document.getElementById('adsScript')){
+    const sc = document.createElement('script'); sc.id = 'adsScript'; sc.async = true; sc.crossOrigin = 'anonymous';
+    sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(ADS.client);
+    document.head.appendChild(sc);
+  }
+}
+// لا تظهر الإعلانات أثناء الأسئلة؛ فقط في الرئيسية والمتجر وشاشة النتيجة
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click', ()=>setTimeout(refreshAds, 50)));
+new MutationObserver(refreshAds).observe(document.getElementById('resultOverlay'), {attributes:true, attributeFilter:['class']});
+setTimeout(refreshAds, 1500);
+
+/* ---------- إعلان بمكافأة: +10 نقاط (اختياري) ----------
+   يعتمد على Google Ad Manager / AdSense rewarded (GPT). ضع مسار الوحدة في ADS.rewarded.adUnit
+   مثال: '/12345678/qudurat_rewarded'. ويُترك فارغًا حتى يجهز حسابك. */
+ADS.rewarded = { adUnit: '', points: 10, cooldownSec: 120, dailyMax: 10, test: false };
+let _rwSlot = null, _rwEvt = null, _rwBusy = false;
+function rewardedAvailable(){
+  const r = ADS.rewarded;
+  return (!!r.adUnit || r.test) && /^https?:$/.test(location.protocol) && !IN_WEBVIEW;
+}
+function rewardLimitMsg(){
+  const a = state.adRewards || {}, today = new Date().toISOString().slice(0,10);
+  const cnt = a.day === today ? (a.count||0) : 0;
+  if(cnt >= ADS.rewarded.dailyMax) return 'وصلت للحد اليومي من المكافآت. عد غدًا 🌙';
+  const wait = Math.ceil(((a.last||0) + ADS.rewarded.cooldownSec*1000 - Date.now())/1000);
+  if(wait > 0) return 'يمكنك مشاهدة إعلان آخر بعد ' + wait + ' ثانية.';
+  return '';
+}
+function grantRewardXp(){
+  const today = new Date().toISOString().slice(0,10), a = state.adRewards || {};
+  state.adRewards = { day: today, count: (a.day === today ? (a.count||0) : 0) + 1, last: Date.now() };
+  state.xp = (state.xp||0) + ADS.rewarded.points;
+  saveState();
+  try{ renderHome(); renderProfile(); }catch(e){}
+  try{ playSubscribe(); showToast('حصلت على +' + ADS.rewarded.points + ' نقاط 🎉', 'شكرًا لدعمك التطبيق.'); }catch(e){}
+}
+function prepareRewarded(){
+  if(!rewardedAvailable() || ADS.rewarded.test || !ADS.rewarded.adUnit) return;
+  if(!document.getElementById('gptScript')){
+    const sc = document.createElement('script'); sc.id = 'gptScript'; sc.async = true; sc.src = 'https://securepubads.g.doubleclick.net/tag/js/gpt.js'; document.head.appendChild(sc);
+  }
+  window.googletag = window.googletag || { cmd: [] };
+  googletag.cmd.push(()=>{
+    try{
+      _rwEvt = null;
+      _rwSlot = googletag.defineOutOfPageSlot(ADS.rewarded.adUnit, googletag.enums.OutOfPageFormat.REWARDED);
+      if(!_rwSlot) return;
+      _rwSlot.addService(googletag.pubads());
+      googletag.pubads().addEventListener('rewardedSlotReady', e=>{ _rwEvt = e; });
+      googletag.pubads().addEventListener('rewardedSlotGranted', ()=>{ grantRewardXp(); });
+      googletag.pubads().addEventListener('rewardedSlotClosed', ()=>{
+        try{ googletag.destroySlots([_rwSlot]); }catch(e){}
+        _rwSlot = null; _rwEvt = null; _rwBusy = false; setTimeout(prepareRewarded, 1500);
+      });
+      googletag.enableServices(); googletag.display(_rwSlot);
+    }catch(e){ console.warn('rewarded prepare failed', e); }
+  });
+}
+function showRewardedAd(){
+  const lim = rewardLimitMsg();
+  if(lim){ showMessage('المكافأة غير متاحة الآن', lim, '⏳', false); return; }
+  if(_rwBusy) return;
+  if(ADS.rewarded.test){   // محاكاة للتجربة فقط
+    _rwBusy = true; let n = 5;
+    const d = document.createElement('div'); d.id = 'rewardSim'; d.innerHTML = '<div style="font-size:42px">📺</div><div>إعلان تجريبي</div><div id="rwN" style="font-size:34px;font-weight:800">5</div>'; document.body.appendChild(d);
+    const iv = setInterval(()=>{ n--; document.getElementById('rwN').textContent = n; if(n<=0){ clearInterval(iv); d.remove(); _rwBusy = false; grantRewardXp(); } }, 1000);
+    return;
+  }
+  if(_rwEvt){ _rwBusy = true; _rwEvt.makeRewardedVisible(); }
+  else showMessage('الإعلان غير جاهز', 'لا يوجد إعلان متاح الآن. جرّب بعد قليل.', 'ℹ️', false);
+}
+function refreshRewardUI(){
+  const on = rewardedAvailable();
+  const c = document.getElementById('rewardCard'); if(c) c.classList.toggle('hidden', !on);
+  const rb = document.getElementById('resRewardBtn'); if(rb) rb.classList.toggle('hidden', !on);
+}
+document.getElementById('rewardBtn').onclick = ()=>{ playClick(); showRewardedAd(); };
+document.getElementById('resRewardBtn').onclick = ()=>{ playClick(); showRewardedAd(); };
+setTimeout(()=>{ refreshRewardUI(); prepareRewarded(); }, 1600);
+
 /* =========================================================
    المؤثرات الصوتية (مولّدة برمجيًا عبر Web Audio API - بدون ملفات خارجية)
    ========================================================= */
@@ -4590,7 +4710,7 @@ updateQuickHint();
 /* =========================================================
    رابط المشاركة + خصم 30% + لوحة الإدارة
    ========================================================= */
-const APP_URL = 'https://qodoraty1app.netlify.app/';
+const APP_URL = 'https://qodoraty1.com/';
 const SHARE_REF = 'share50';
 const SHARE_URL = APP_URL + '?ref=' + SHARE_REF;
 function refDiscountActive(){
@@ -4672,6 +4792,7 @@ async function afterLogin(){
   }catch(e){ isAdmin = false; }
   renderAuthUI();
   loadStore();
+  try{ refreshAds(); }catch(e){}
 }
 
 /* ---------- لوحة الإدارة (الصلاحية تُفرض من Supabase وليس من التطبيق) ---------- */
