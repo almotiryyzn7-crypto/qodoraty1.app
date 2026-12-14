@@ -3550,7 +3550,8 @@ setTimeout(loadStore, 0);
    ========================================================= */
 const ADS = {
   client: 'ca-pub-7522298392231455',
-  slots: { home: '9272317254', result: '9272317254', store: '9272317254' }   // معرّف كل وحدة إعلانية (رقم)
+  slots: { home: '9272317254', result: '4898103764', store: '4898103764' },
+  display: ['4898103764']           // وحدات عرض تلقائية (auto)؛ غيرها تُعرض كإعلان مدمج in-article   // معرّف كل وحدة إعلانية (رقم)
 };
 function adsEnabled(){
   return !!ADS.client && !state.plus && /^https?:$/.test(location.protocol) && !IN_WEBVIEW;
@@ -3563,7 +3564,10 @@ function refreshAds(){
     box.classList.add('on');
     if(box.dataset.done) return;
     box.dataset.done = '1';
-    box.innerHTML = '<span class="ad-lbl">إعلان</span><ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="'+ADS.client+'" data-ad-slot="'+slot+'"></ins>';
+    const isDisp = (ADS.display||[]).indexOf(String(slot)) >= 0;
+    box.innerHTML = '<span class="ad-lbl">إعلان</span>' + (isDisp
+      ? '<ins class="adsbygoogle" style="display:block" data-ad-client="'+ADS.client+'" data-ad-slot="'+slot+'" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+      : '<ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="'+ADS.client+'" data-ad-slot="'+slot+'"></ins>');
     try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
   });
   if(on && !document.getElementById('adsScript') && !document.querySelector('script[src*="adsbygoogle.js"]')){
