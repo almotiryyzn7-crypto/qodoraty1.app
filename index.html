@@ -520,6 +520,8 @@
   #rewardSim{position:fixed; inset:0; z-index:1200; background:rgba(0,0,0,.85); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:#fff; font-family:'Cairo';}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<meta name="google-adsense-account" content="ca-pub-7522298392231455">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7522298392231455" crossorigin="anonymous"></script>
 </head>
 <body>
 <div id="splashScreen">
@@ -3547,8 +3549,8 @@ setTimeout(loadStore, 0);
    ضع معرّف الناشر ومعرّفات الوحدات بعد قبول حسابك في AdSense.
    ========================================================= */
 const ADS = {
-  client: '',                       // مثال: 'ca-pub-1234567890123456'
-  slots: { home: '', result: '', store: '' }   // معرّف كل وحدة إعلانية (رقم)
+  client: 'ca-pub-7522298392231455',
+  slots: { home: '9272317254', result: '9272317254', store: '9272317254' }   // معرّف كل وحدة إعلانية (رقم)
 };
 function adsEnabled(){
   return !!ADS.client && !state.plus && /^https?:$/.test(location.protocol) && !IN_WEBVIEW;
@@ -3561,10 +3563,10 @@ function refreshAds(){
     box.classList.add('on');
     if(box.dataset.done) return;
     box.dataset.done = '1';
-    box.innerHTML = '<span class="ad-lbl">إعلان</span><ins class="adsbygoogle" style="display:block" data-ad-client="'+ADS.client+'" data-ad-slot="'+slot+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+    box.innerHTML = '<span class="ad-lbl">إعلان</span><ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="'+ADS.client+'" data-ad-slot="'+slot+'"></ins>';
     try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
   });
-  if(on && !document.getElementById('adsScript')){
+  if(on && !document.getElementById('adsScript') && !document.querySelector('script[src*="adsbygoogle.js"]')){
     const sc = document.createElement('script'); sc.id = 'adsScript'; sc.async = true; sc.crossOrigin = 'anonymous';
     sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(ADS.client);
     document.head.appendChild(sc);
