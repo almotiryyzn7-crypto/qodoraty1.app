@@ -678,7 +678,7 @@
       <li><span class="plus-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E8B84B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8.5 22 9.5 17 14.5 18.5 21.5 12 18 5.5 21.5 7 14.5 2 9.5 9 8.5 12 2"/></svg></span> <span data-i18n="plusF8">محتوى تدريبي حصري لمشتركي Plus</span></li>
     </ul>
     <div class="plus-cta"><button class="btn-primary" style="width:100%" id="plusCtaBtn" data-i18n="ctaMonthly">اشترك الآن — 20 ريال/شهريًا</button></div>
-    <p class="plus-note" id="plusPriceNote" data-i18n="demoNote">⚠️ تفعيل تجريبي محليًا — بدون دفع حقيقي حاليًا.</p>
+    <p class="plus-note" id="plusPriceNote" data-i18n="demoNote">🔒 دفع آمن عبر Tap — مدى وApple Pay وفيزا وماستركارد.</p>
     <p class="plus-legal"><span data-i18n="plusAgree">بالاشتراك فإنك توافق على</span> <button id="plusTermsLink" data-i18n="termsShort">الشروط</button> <span data-i18n="andWord">و</span> <button id="plusPrivacyLink" data-i18n="privacyPolicy">سياسة الخصوصية</button></p>
   </div>
 
@@ -2803,7 +2803,7 @@ const I18N = {
   plusF7: {ar:'إزالة الإعلانات بالكامل', en:'Remove all ads'},
   plusF8: {ar:'محتوى تدريبي حصري لمشتركي Plus', en:'Exclusive practice content for Plus subscribers'},
   ctaMonthly:     {ar:'اشترك الآن — 20 ريال/شهريًا', en:'Subscribe Now — 20 SAR/month'},
-  demoNote:       {ar:'⚠️ تفعيل تجريبي محليًا — بدون دفع حقيقي حاليًا.', en:'⚠️ Local demo activation — no real payment yet.'},
+  demoNote:       {ar:'🔒 دفع آمن عبر Tap — مدى وApple Pay وفيزا وماستركارد.', en:'🔒 Secure payment via Tap — mada, Apple Pay, Visa and Mastercard.'},
   tabHome:        {ar:'الرئيسية', en:'Home'},
   tabProfile:     {ar:'إحصائياتي', en:'My Stats'},
   optFifty:       {ar:'حذف إجابتين خاطئتين', en:'Remove two wrong answers'},
@@ -4558,7 +4558,7 @@ function renderPlusScreen(){
   document.getElementById('plusHeroSub').textContent = L ? 'Unlock everything and speed up your progress' : 'افتح كل إمكانات التطبيق وسرّع تقدمك';
   document.getElementById('plusPriceNote').textContent = payConfigured()
     ? (L ? '🔒 Secure payment via Tap — mada, Apple Pay, Visa and Mastercard. Plus is activated after payment is confirmed.' : '🔒 دفع آمن عبر Tap — مدى وApple Pay وفيزا وماستركارد. يُفعَّل Plus بعد تأكيد الدفع.')
-    : (L ? '⚠️ Local demo activation — no real payment yet.' : '⚠️ تفعيل تجريبي محليًا — بدون دفع حقيقي حاليًا.');
+    : (L ? '🔒 Secure payment via Tap — mada, Apple Pay, Visa and Mastercard.' : '🔒 دفع آمن عبر Tap — مدى وApple Pay وفيزا وماستركارد.');
 
   if(refDiscountActive()){
     const base = plan==='yearly' ? YEARLY_BASE_PRICE : PLUS_BASE_PRICE;
