@@ -3363,6 +3363,15 @@ function applyCosmetics(){
   (applyCosmetics._prev||[]).forEach(k=>document.body.style.removeProperty(k));
   applyCosmetics._prev = [];
   if(vars) Object.keys(vars).forEach(k=>{ if(/^--[a-z0-9-]+$/.test(k) && /^#[0-9a-fA-F]{3,8}$/.test(vars[k])){ document.body.style.setProperty(k, vars[k]); applyCosmetics._prev.push(k); } });
+  if(vars){
+    // المتغيرات المشتقة (الخلفية والبطاقات) تُحسب عند :root، فنعيد ضبطها على body ليظهر الثيم في الرئيسية وكل الشاشات
+    const ok = v=>/^#[0-9a-fA-F]{3,8}$/.test(v||'');
+    const n950 = ok(vars['--navy-950']) ? vars['--navy-950'] : null, n800 = ok(vars['--navy-800']) ? vars['--navy-800'] : null, n700 = ok(vars['--navy-700']) ? vars['--navy-700'] : null;
+    const put = (k,v)=>{ document.body.style.setProperty(k, v); applyCosmetics._prev.push(k); };
+    if(n950){ put('--bg', n950); put('--bg-grad', 'radial-gradient(circle at 20% 0%, rgba(214,169,74,.10), transparent 45%), radial-gradient(circle at 90% 10%, rgba(79,182,168,.10), transparent 40%), '+n950); }
+    if(n800) put('--card', n800);
+    if(n700) put('--card2', n700);
+  }
   const av = document.getElementById('avatarBox');
   if(av) av.textContent = state.avatar || '🧑‍🎓';
 }
