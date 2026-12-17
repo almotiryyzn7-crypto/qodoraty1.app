@@ -3285,7 +3285,7 @@ async function openPaymentModal(){
       tries++;
       if(sb && currentUser){
         await afterLogin();
-        if(retPid){ await loadStore(); const pp = storeProducts.find(x=>x.id===retPid); if(lastClaimed.includes(retPid) || (!(pp && pp.meta && pp.meta.repeat) && ownedSet.has(retPid))){ playSubscribe(); renderStore(); showToast(L ? 'Purchase complete 🎉' : 'تمت عملية الشراء 🎉', L ? 'Your item is ready.' : 'منتجك جاهز في المتجر.'); return; } }
+        if(retPid){ await loadStore(); const pp = storeProducts.find(x=>x.id===retPid); if(lastClaimed.includes(retPid) || (!(pp && pp.meta && pp.meta.repeat) && ownedSet.has(retPid))){ playSubscribe(); try{ autoUseOnPurchase(pp); }catch(e){} renderStore(); showToast(L ? 'Purchase complete 🎉' : 'تمت عملية الشراء 🎉', (pp && (kindOf(pp)==='skin'||kindOf(pp)==='avatar')) ? (L ? 'Applied automatically.' : 'تم تفعيله تلقائيًا ✨') : (L ? 'Your item is ready.' : 'منتجك جاهز في المتجر.')); return; } }
         else if(state.plus){ playSubscribe(); showToast(L ? 'Plus is active 🎉' : 'تم تفعيل Plus 🎉', L ? 'Thank you for subscribing!' : 'شكرًا لاشتراكك!'); return; }
       }
       if(tries < 12) setTimeout(tick, 3000);
@@ -3459,12 +3459,26 @@ async function claimPurchases(){
     }
   }catch(e){ console.warn('claim failed: ' + ((e && e.message) || e)); }
 }
+function setDarkForSkin(){
+  if(state.theme!=='dark'){
+    state.theme='dark'; document.body.setAttribute('data-theme','dark');
+    const tb=document.getElementById('themeBtn'); if(tb) tb.textContent='🌙';
+    try{ showToast(state.lang==='en' ? 'Switched to dark mode' : 'تم التحويل للوضع الداكن', state.lang==='en' ? 'Themes apply in dark mode.' : 'الثيمات تعمل في الوضع الداكن.'); }catch(e){}
+  }
+}
+function autoUseOnPurchase(p){
+  if(!p || !ownedSet.has(p.id)) return;
+  const k = kindOf(p);
+  if(k==='skin' && state.skinId!==p.id) useItem(p);
+  else if(k==='avatar' && state.avatarId!==p.id) useItem(p);
+  else if(k==='skin'){ setDarkForSkin(); applyCosmetics(); }
+}
 function useItem(p){
   const k = kindOf(p);
   if(!ownedSet.has(p.id)) return;
   if(k==='skin'){
     if(state.skinId===p.id){ state.skinId=null; state.skinVars=null; }
-    else { state.skinId=p.id; state.skinVars=(p.meta&&p.meta.vars)||null; }
+    else { state.skinId=p.id; state.skinVars=(p.meta&&p.meta.vars)||null; setDarkForSkin(); }
   } else if(k==='avatar'){
     if(state.avatarId===p.id){ state.avatarId=null; state.avatar=null; }
     else { state.avatarId=p.id; state.avatar=(p.meta&&p.meta.emoji)||null; }
