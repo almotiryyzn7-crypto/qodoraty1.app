@@ -303,6 +303,23 @@
   .choice.correct{animation:popScale .38s ease;}
   .streak-chip{display:inline-flex; align-items:center; gap:4px; padding:5px 11px; border-radius:20px; font-size:11.5px; font-weight:800; background:linear-gradient(135deg,#FF7A59,#E8B84B); color:#2a1502;}
   .confetti-wrap{position:relative; height:0;}
+  .grand-card{margin:6px 20px 12px; padding:14px 16px; border-radius:20px; background:linear-gradient(135deg,rgba(246,203,122,.22),rgba(242,169,62,.10)); border:1.5px solid rgba(242,169,62,.55); box-shadow:0 6px 24px rgba(242,169,62,.12);}
+  .grand-card .gc-top{display:flex; align-items:center; gap:10px;}
+  .grand-card .gc-ic{font-size:30px; filter:drop-shadow(0 2px 8px rgba(242,169,62,.6));}
+  .grand-card .gc-t{font-family:'Cairo',sans-serif; font-weight:800; font-size:15px; color:var(--gold-300);}
+  .grand-card .gc-s{font-size:12.5px; color:var(--text-dim); margin-top:2px; line-height:1.6;}
+  .grand-card .gc-bar{height:8px; border-radius:6px; background:rgba(255,255,255,.12); margin-top:10px; overflow:hidden;}
+  .grand-card .gc-bar i{display:block; height:100%; width:0; background:linear-gradient(90deg,#F2A93E,#F6E7B4); border-radius:6px; transition:width .6s;}
+  .grand-card .gc-n{font-size:12px; color:var(--text-dim); margin-top:6px; display:flex; justify-content:space-between;}
+  #grandOverlay{z-index:70; align-items:center; justify-content:center; text-align:center; padding:28px 22px; background:radial-gradient(circle at 50% 28%, #5a3f0a 0%, #1a1405 62%, #0a0803 100%);}
+  #grandOverlay .g-crown{font-size:96px; animation:gPulse 1.6s ease-in-out infinite; filter:drop-shadow(0 6px 30px rgba(246,203,122,.8));}
+  @keyframes gPulse{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.12) rotate(4deg)}}
+  #grandOverlay h1{font-family:'Cairo',sans-serif; font-size:30px; margin:10px 0 4px; color:#F6E7B4;}
+  #grandOverlay .g-sub{color:#e8d9a8; font-size:15px; line-height:1.8; margin-bottom:16px;}
+  #grandOverlay .g-list{width:100%; max-width:380px; display:grid; gap:10px; margin:6px auto 20px; text-align:start;}
+  #grandOverlay .g-item{display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:16px; background:rgba(246,203,122,.12); border:1px solid rgba(246,203,122,.4); color:#fff; font-weight:700;}
+  #grandOverlay .g-item b{color:#F6CB7A;}
+  #grandOverlay .g-item span:first-child{font-size:26px;}
   .confetti-piece{position:absolute; top:0; font-size:20px; animation:confettiFall 1.4s ease-in forwards;}
   @keyframes confettiFall{0%{transform:translateY(-10px) rotate(0deg); opacity:1;}100%{transform:translateY(160px) rotate(320deg); opacity:0;}}
   .help-btn{background:linear-gradient(160deg,var(--gold-500),#c2913a); color:#241a02;}
@@ -588,6 +605,7 @@
     </div><!-- /col-a -->
     <div class="home-col col-b">
     <div class="section-head"><h2 data-i18n="stagesTitle">المراحل</h2></div>
+    <div class="grand-card" id="grandCard"><div class="gc-top"><span class="gc-ic">🏆</span><div><div class="gc-t" id="gcTitle">الجائزة الكبرى</div><div class="gc-s" id="gcSub"></div></div></div><div class="gc-bar"><i id="gcFill"></i></div><div class="gc-n"><span id="gcCount"></span><span id="gcPct"></span></div></div>
     <div class="pager">
       <button class="pager-btn jump" id="pageJump" style="flex:none; padding-inline:18px;" data-i18n="jumpBtn">📍 اذهب إلى مرحلتي الحالية</button>
     </div>
@@ -741,6 +759,11 @@
   </div>
 
   <!-- ================= RESULT OVERLAY ================= -->
+  <div class="overlay hidden" id="grandOverlay"><div id="grandConfetti" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+    <div class="g-crown" id="gCrown">👑</div><h1 id="gTitle">مبروك!</h1>
+    <div class="g-sub" id="gSub"></div>
+    <div class="g-list" id="gList"></div>
+    <button class="btn-primary" id="grandClose" style="max-width:340px;width:100%;">استلم الجائزة</button></div>
   <div class="overlay hidden" id="resultOverlay" style="overflow-y:auto;">
     <div class="result-top">
       <div class="confetti-wrap" id="confettiWrap"></div>
@@ -2713,6 +2736,7 @@ function subjectIconFor(q){
    الإنجازات
    ========================================================= */
 const ACHIEVEMENTS = [
+  {id:'grand_legend', ic:'👑', name:'ختمة الأسطورة', desc:'أكمل جميع المراحل (1000) واحصل على الجائزة الكبرى', check:s=>!!s.grandPrize},
   {id:'first_level', ic:'🥇', name:'أول خطوة', desc:'أكمل أول مرحلة بنجاح', check:s=>s.completedLevels>=1},
   {id:'ten_levels', ic:'🔥', name:'منطلق', desc:'أكمل 10 مراحل', check:s=>s.completedLevels>=10},
   {id:'fifty_levels', ic:'🚀', name:'مثابر', desc:'أكمل 50 مرحلة', check:s=>s.completedLevels>=50},
@@ -2732,7 +2756,7 @@ function loadState(){
 }
 function defaultState(){
   return {unlocked:1, stars:{}, score:0, xp:0, currentPage:undefined, track:'full', plus:false, plusPlan:'monthly',
-    name:'الطالب', theme:'dark', sound:true, completedLevels:0, hadPerfect:false, subStats:{}, mistakes:[], badges:[], recentQ:{}};
+    name:'الطالب', theme:'dark', sound:true, completedLevels:0, hadPerfect:false, subStats:{}, mistakes:[], badges:[], recentQ:{}, grandPrize:false, milestones:[]};
 }
 function saveState(){
   try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
@@ -3793,6 +3817,7 @@ function renderHome(){
   document.getElementById('totalStars').textContent = totalStarsCount();
   document.getElementById('themeBtn').textContent = state.theme==='dark' ? '🌙' : '☀️';
   renderLegend();
+  try{ renderGrandCard(); }catch(e){}
   renderQuickGrid();
   renderInsight();
   document.getElementById('adBanner').classList.toggle('hidden', state.plus);
@@ -4223,6 +4248,65 @@ function burstConfetti(){
   }
   setTimeout(()=>{ wrap.innerHTML=''; }, 1800);
 }
+const MILESTONES = [
+  {at:200,  title:'بطل المئتين',  xp:5000,  avatar:{id:'ms_200', emoji:'🛡️', name:'درع المثابر'},  skin:{id:'ms_200', name:'الفضة',        vars:{'--navy-950':'#10151C','--navy-900':'#1A212B','--navy-800':'#263040','--navy-700':'#34425A'}}},
+  {at:400,  title:'صقر الإنجاز',  xp:10000, avatar:{id:'ms_400', emoji:'🦅', name:'صقر الإنجاز'},  skin:{id:'ms_400', name:'الزمرد الملكي', vars:{'--navy-950':'#06160F','--navy-900':'#0B2217','--navy-800':'#103323','--navy-700':'#17482F'}}},
+  {at:600,  title:'شعلة التحدّي', xp:20000, avatar:{id:'ms_600', emoji:'🔥', name:'شعلة التحدّي'}, skin:{id:'ms_600', name:'الجمر',        vars:{'--navy-950':'#1A0907','--navy-900':'#2A100C','--navy-800':'#3F1913','--navy-700':'#58231A'}}},
+  {at:800,  title:'نخبة الماس',   xp:30000, avatar:{id:'ms_800', emoji:'💎', name:'ماسة النخبة'},  skin:{id:'ms_800', name:'الياقوت الأزرق', vars:{'--navy-950':'#050E2B','--navy-900':'#0A1745','--navy-800':'#102360','--navy-700':'#19337F'}}},
+  {at:1000, title:'ختمة الأسطورة', xp:50000, grand:true, avatar:{id:'grand_crown', emoji:'👑', name:'تاج الأسطورة'}, skin:{id:'grand_gold', name:'الذهب الملكي', vars:{'--navy-950':'#1A1405','--navy-900':'#2A1F07','--navy-800':'#3A2C0A','--navy-700':'#4F3B0C'}}}
+];
+const fmtAr = n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function passedLevelsCount(){ let c=0; for(let i=1;i<=TOTAL_LEVELS;i++){ if((state.stars[i]||0)>0) c++; } return c; }
+function nextMilestone(){ return MILESTONES.find(m=>!(state.milestones||[]).includes(m.at)) || null; }
+function renderGrandCard(){
+  const card = document.getElementById('grandCard'); if(!card) return;
+  if(state.grandPrize && !(state.milestones||[]).includes(1000)) state.milestones = MILESTONES.map(m=>m.at);
+  const done = passedLevelsCount(), nm = nextMilestone();
+  const L = state.lang==='en';
+  if(!nm){
+    document.getElementById('gcTitle').textContent = L?'Grand prize claimed 👑':'حصلت على كل الجوائز 👑';
+    document.getElementById('gcSub').textContent = L?'You completed every stage — you are a legend!':'أكملت كل المراحل — أنت أسطورة!';
+    document.getElementById('gcFill').style.width = '100%';
+    document.getElementById('gcCount').textContent = TOTAL_LEVELS+' / '+TOTAL_LEVELS; document.getElementById('gcPct').textContent = '100%'; return;
+  }
+  const prev = MILESTONES[MILESTONES.indexOf(nm)-1], from = prev ? prev.at : 0;
+  const pct = Math.max(0, Math.min(100, Math.round((done-from)/(nm.at-from)*100)));
+  document.getElementById('gcTitle').textContent = nm.grand ? (L?'The Grand Prize':'الجائزة الكبرى') : (L?'Next prize':'الجائزة القادمة');
+  document.getElementById('gcSub').textContent = L
+    ? `Complete ${nm.at} stages: ${fmtAr(nm.xp)} XP + ${nm.avatar.emoji} avatar + "${nm.skin.name}" theme`
+    : `أكمل ${nm.at} مرحلة واحصل على: ${fmtAr(nm.xp)} نقطة XP + ${nm.avatar.emoji} ${nm.avatar.name} + ثيم «${nm.skin.name}»`;
+  document.getElementById('gcFill').style.width = pct+'%';
+  document.getElementById('gcCount').textContent = done+' / '+nm.at;
+  document.getElementById('gcPct').textContent = pct+'%';
+}
+function maybeGrandPrize(){
+  if(!state.milestones) state.milestones = [];
+  const done = passedLevelsCount(); let last = null, xp = 0;
+  MILESTONES.forEach(m=>{ if(done>=m.at && !state.milestones.includes(m.at)){ state.milestones.push(m.at); state.xp += m.xp; xp += m.xp; last = m; if(m.grand) state.grandPrize = true; } });
+  if(!last) return null;
+  state.skinId = last.skin.id; state.skinVars = last.skin.vars;
+  state.avatarId = last.avatar.id; state.avatar = last.avatar.emoji;
+  state.theme = 'dark'; document.body.setAttribute('data-theme','dark');
+  checkAchievements(); saveState(); try{ applyCosmetics(); }catch(e){}
+  return {m:last, xp};
+}
+function showGrandPrize(res){
+  const m = res.m;
+  document.getElementById('gCrown').textContent = m.avatar.emoji;
+  document.getElementById('gTitle').textContent = m.grand ? 'مبروك! أكملت كل المراحل' : `مبروك! أكملت ${m.at} مرحلة`;
+  document.getElementById('gSub').textContent = m.grand ? 'أنت من الأساطير. هذه جائزتك الكبرى:' : `لقب جديد: «${m.title}» — هذه جائزتك:`;
+  document.getElementById('gList').innerHTML =
+    `<div class="g-item"><span>⚡</span><div><b>${fmtAr(res.xp)} XP</b> نقطة خبرة</div></div>`+
+    `<div class="g-item"><span>${m.avatar.emoji}</span><div>صورة شخصية حصرية <b>${m.avatar.name}</b> (مُفعَّلة لك)</div></div>`+
+    `<div class="g-item"><span>🌟</span><div>ثيم حصري <b>${m.skin.name}</b> (مُفعَّل لك)</div></div>`+
+    (m.grand ? `<div class="g-item"><span>🏆</span><div>شارة <b>ختمة الأسطورة</b> في إنجازاتك</div></div>` : '');
+  const ov = document.getElementById('grandOverlay'); ov.classList.remove('hidden');
+  const wrap = document.getElementById('grandConfetti'); wrap.innerHTML='';
+  const bits=['🎉','⭐','✨','🎊','🏆',m.avatar.emoji,'💛'], n = m.grand ? 48 : 26;
+  for(let i=0;i<n;i++){ const sp=document.createElement('span'); sp.className='confetti-piece'; sp.style.cssText='position:absolute;top:0;font-size:'+(18+Math.random()*18)+'px;left:'+(Math.random()*96)+'%;animation:confettiFall '+(2+Math.random()*2.2)+'s ease-in '+(Math.random()*1.8)+'s infinite;'; sp.textContent=bits[i%bits.length]; wrap.appendChild(sp); }
+  try{ playLevelComplete(); setTimeout(()=>{ for(let i=0;i<3;i++) setTimeout(()=>playStarDing(i), i*200); }, 500); vibrate([30,60,30,60,60]); }catch(e){}
+  document.getElementById('grandClose').onclick = ()=>{ playClick(); ov.classList.add('hidden'); wrap.innerHTML=''; document.getElementById('resultOverlay').classList.add('hidden'); renderHome(); };
+}
 function finishSession(){
   document.getElementById('quizOverlay').classList.add('hidden');
   clearInterval(rotationInterval);
@@ -4245,6 +4329,8 @@ function finishSession(){
   saveState();
   const newBadges = checkAchievements();
   saveState();
+  let grandNow = null;
+  if(mode==='level' && passed){ try{ grandNow = maybeGrandPrize(); }catch(e){} }
 
   if(mode==='level'){
     if(passed){ playLevelComplete(); for(let i=0;i<stars;i++) setTimeout(()=>playStarDing(i), 600+i*160); }
@@ -4276,6 +4362,7 @@ function finishSession(){
     if(passed && n<TOTAL_LEVELS) startLevel(n+1); else startLevel(n);
   };
   session=null;
+  if(grandNow) setTimeout(()=>showGrandPrize(grandNow), 1200);
 
   setTimeout(()=>{ if(newBadges.length){ showToast('إنجاز جديد 🏆', newBadges[0].name+' — '+newBadges[0].desc); } }, 500);
 }
