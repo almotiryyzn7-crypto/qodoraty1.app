@@ -483,6 +483,14 @@
   .p-btn.ghost{background:transparent; border:1px solid var(--ok); color:var(--ok);}
   .p-btn:disabled{opacity:.6;}
   .store-empty{padding:40px 20px; text-align:center; color:var(--text-dim); font-size:14px; line-height:1.8;}
+  .file-doc{line-height:1.9; font-size:15px;}
+  .file-doc .fsec{background:var(--card); border:1px solid rgba(120,120,120,.2); border-radius:16px; padding:6px 16px 12px; margin-bottom:12px;}
+  .file-doc h3{font-family:'Cairo'; font-size:17px; color:var(--gold-300); margin:12px 0 4px;}
+  .file-doc h4{font-family:'Cairo'; font-size:14px; color:var(--teal-400); margin:10px 0 2px;}
+  .file-doc ul,.file-doc ol{margin:4px 0; padding-inline-start:22px;}
+  .file-doc li{margin:3px 0;} .file-doc p{margin:6px 0;}
+  .lib-card{margin:6px 20px 12px; padding:14px 16px; border-radius:20px; background:linear-gradient(135deg,rgba(45,212,191,.18),rgba(139,124,246,.12)); border:1.5px solid rgba(45,212,191,.45); display:flex; gap:12px; align-items:center; cursor:pointer;}
+  .lib-card .li{font-size:30px;} .lib-card b{display:block; font-family:'Cairo'; font-size:15px;} .lib-card span{font-size:12px; color:var(--text-dim);}
   .course-ov-body{padding:0 16px 24px; max-width:760px; margin:0 auto;}
   .course-video{width:100%; aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden; margin:10px 0;}
   .course-video iframe,.course-video video{width:100%; height:100%; border:0; display:block;}
@@ -603,6 +611,7 @@
       <div style="flex:1"><b>+10 نقاط مجانًا</b><p>شاهد إعلانًا قصيرًا لتحصل على 10 نقاط XP. اختياري تمامًا.</p></div>
       <button class="p-btn reward-btn" id="rewardBtn">شاهد</button>
     </div>
+    <div class="lib-card" id="libCard"><span class="li">📚</span><div><b>مكتبة الملازم</b><span>ملخصات وقوانين للقدرات والتحصيلي، اشترِ ما تحتاجه واقرأه أو احفظه PDF</span></div></div>
     <div class="ad-slot" data-ad="home"></div>
     </div><!-- /col-a -->
     <div class="home-col col-b">
@@ -708,6 +717,7 @@
     <div class="store-head"><h2>🛍️ المتجر</h2><p>عناصر لتخصيص تطبيقك. الدفع آمن عبر Tap.</p></div>
     <div class="store-chips" id="storeChips">
       <button class="store-chip active" data-f="all">الكل</button>
+      <button class="store-chip" data-f="file">📚 الملفات</button>
       <button class="store-chip" data-f="xp">حزم XP</button>
       <button class="store-chip" data-f="timer">المؤقت ×0.5</button>
       <button class="store-chip" data-f="skin">الثيمات</button>
@@ -717,6 +727,11 @@
     <div class="store-wallet" id="storeWallet"></div>
     <div class="store-grid" id="storeList"></div>
     <div style="text-align:center; padding:0 20px 28px"><button class="p-btn hidden" id="storeMore" style="padding:11px 28px">عرض المزيد</button></div>
+  </div>
+
+  <div class="overlay hidden" id="fileOverlay">
+    <div class="quiz-top"><button class="close-btn" id="fileClose" aria-label="إغلاق">✕</button><div style="flex:1; font-family:'Cairo'; font-weight:800; text-align:center" id="fileTitle"></div><button class="close-btn" id="filePrint" aria-label="طباعة" title="حفظ PDF / طباعة">🖨️</button></div>
+    <div class="course-ov-body file-doc" id="fileBody"></div>
   </div>
 
   <div class="overlay hidden" id="courseOverlay">
@@ -3422,7 +3437,7 @@ document.getElementById('themeBtn').onclick = ()=>{
    ========================================================= */
 let storeProducts = [], ownedSet = new Set(), storeFilter = 'all', storeLoaded = false, _buyBusy = false, storeLimit = 1000, lastClaimed = [];
 try{ JSON.parse(localStorage.getItem('qt_owned')||'[]').forEach(x=>ownedSet.add(x)); }catch(e){}
-function kindOf(p){ return p.kind==='course' ? 'course' : (p.sub||'item'); }
+function kindOf(p){ return p.kind==='course' ? (p.sub==='file' ? 'file' : 'course') : (p.sub||'item'); }
 async function loadStore(){
   if(!sb) { renderStore(); return; }
   try{
@@ -3474,11 +3489,12 @@ function renderStore(){
     box.innerHTML = `<div class="store-empty" style="grid-column:1/-1">${storeLoaded ? 'لا توجد منتجات في هذا القسم حاليًا.<br>سنضيف المزيد قريبًا.' : 'تعذّر تحميل المتجر. تحقق من الاتصال ثم أعد المحاولة.<br><button class="p-btn" style="margin-top:12px;padding:10px 22px" onclick="loadStore()">إعادة المحاولة</button>'}</div>`;
     return;
   }
-  const kindLbl = {course:'دورة فيديو', skin:'ثيم', avatar:'صورة شخصية', xp:'حزمة نقاط', timer:'مؤقت بطيء'};
+  const kindLbl = {file:'ملف دراسي', course:'دورة فيديو', skin:'ثيم', avatar:'صورة شخصية', xp:'حزمة نقاط', timer:'مؤقت بطيء'};
   box.innerHTML = list.map(p=>{
     const rep = !!(p.meta && p.meta.repeat), own = !rep && ownedSet.has(p.id), k = kindOf(p);
     let btn;
     if(!own) btn = `<button class="p-btn" data-act="buy" data-id="${admEsc(p.id)}">اشترِ</button>`;
+    else if(k==='file') btn = `<button class="p-btn ghost" data-act="openfile" data-id="${admEsc(p.id)}">📖 افتح الملف</button>`;
     else if(k==='course') btn = `<button class="p-btn ghost" data-act="open" data-id="${admEsc(p.id)}">ابدأ التعلم</button>`;
     else {
       const on = (k==='skin' && state.skinId===p.id) || (k==='avatar' && state.avatarId===p.id);
@@ -3501,6 +3517,7 @@ document.getElementById('storeList').onclick = (e)=>{
   playClick();
   if(b.dataset.act==='buy') buyProduct(p, b);
   else if(b.dataset.act==='open') openCourse(p);
+  else if(b.dataset.act==='openfile') openFile(p);
   else if(b.dataset.act==='use') useItem(p);
 };
 
@@ -3613,6 +3630,35 @@ function videoHTML(url){
   if(/\.(mp4|webm|m3u8)(\?|$)/i.test(url)) return `<video controls controlsList="nodownload" playsinline src="${admEsc(url)}"></video>`;
   return `<iframe src="${admEsc(url)}" allowfullscreen referrerpolicy="no-referrer"></iframe>`;
 }
+async function openFile(p){
+  if(!sb || !currentUser){ openLoginModal(); return; }
+  document.getElementById('fileTitle').textContent = p.title;
+  const body = document.getElementById('fileBody');
+  body.innerHTML = '<div class="store-empty">جارٍ التحميل…</div>';
+  document.getElementById('fileOverlay').classList.remove('hidden');
+  try{
+    const { data, error } = await sb.from('product_content').select('lessons').eq('product_id', p.id).maybeSingle();
+    if(error) throw error;
+    const secs = Array.isArray(data && data.lessons) ? data.lessons : [];
+    if(!secs.length){ body.innerHTML = '<div class="store-empty">لا يوجد محتوى بعد. تأكد أنك سجّلت بالحساب الذي اشتريت به.</div>'; return; }
+    body.innerHTML = secs.map(x=>`<div class="fsec"><h3>${admEsc(x.title||'')}</h3>${x.html||''}</div>`).join('');
+    body.scrollTop = 0;
+  }catch(e){ body.innerHTML = '<div class="store-empty">تعذّر تحميل الملف. تأكد أنك سجّلت بالحساب الذي اشتريت به.</div>'; }
+}
+document.getElementById('fileClose').onclick = ()=>{ playClick(); document.getElementById('fileOverlay').classList.add('hidden'); };
+document.getElementById('filePrint').onclick = ()=>{
+  playClick();
+  const t = document.getElementById('fileTitle').textContent, b = document.getElementById('fileBody').innerHTML;
+  const w = window.open('', '_blank');
+  if(!w){ showMessage('تعذّر فتح نافذة الطباعة','اسمح بالنوافذ المنبثقة ثم أعد المحاولة.','⚠️',false); return; }
+  w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+admEsc(t)+'</title><style>body{font-family:Tahoma,Arial,sans-serif;line-height:1.9;padding:24px;color:#111}h1{font-size:22px;border-bottom:2px solid #f2a93e;padding-bottom:6px}h3{color:#8a5a00}h4{color:#0a7f72}.fsec{page-break-inside:avoid;margin-bottom:14px}</style></head><body><h1>'+admEsc(t)+'</h1>'+b+'<p style="color:#777;font-size:12px">قدرات وتحصيلي — qodoraty1.com</p></body></html>');
+  w.document.close(); setTimeout(()=>{ try{ w.print(); }catch(e){} }, 400);
+};
+document.getElementById('libCard').onclick = ()=>{
+  playClick(); storeFilter = 'file';
+  document.querySelectorAll('.store-chip').forEach(x=>x.classList.toggle('active', x.dataset.f==='file'));
+  goToTab('Store');
+};
 async function openCourse(p){
   if(!sb || !currentUser) { openLoginModal(); return; }
   document.getElementById('courseTitle').textContent = p.title;
