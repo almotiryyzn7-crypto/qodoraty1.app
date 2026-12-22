@@ -2883,6 +2883,8 @@ const SUPABASE_ANON_KEY = 'sb_publishable_Qmq_UkAHP2wP9I5OcJn2fA_jMF7Iwej';
 const SUPABASE_CONFIGURED = !SUPABASE_URL.includes('YOUR-PROJECT-REF') && !SUPABASE_ANON_KEY.includes('YOUR-ANON');
 
 let sb = null, currentUser = null, cloudSyncTimer = null, isAdmin = false;
+function initSb(){
+if(sb) return true;
 try{
   if(SUPABASE_CONFIGURED && window.supabase){
     // إبقاء المستخدم مسجّلًا حتى يضغط «تسجيل الخروج»: الجلسة تُحفظ وتُجدَّد تلقائيًا،
@@ -2899,6 +2901,39 @@ try{
     });
   }
 }catch(e){ console.warn('Supabase init failed', e); }
+return !!sb;
+}
+initSb();
+// إن فشل تحميل مكتبة الدخول (حجب CDN/إضافة إعلانات/شبكة ضعيفة) نجرّب مصادر بديلة عند الحاجة
+let _sbLoading = null;
+function ensureSb(){
+  if(initSb()) return Promise.resolve(true);
+  if(_sbLoading) return _sbLoading;
+  const urls = [
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js',
+    'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js',
+    'https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js',
+    'https://gcore.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js'
+  ];
+  const load = (u)=> new Promise(res=>{
+    const el = document.createElement('script'); el.src = u;
+    const t = setTimeout(()=>res(false), 8000);
+    el.onload = ()=>{ clearTimeout(t); res(true); };
+    el.onerror = ()=>{ clearTimeout(t); res(false); };
+    document.head.appendChild(el);
+  });
+  _sbLoading = (async ()=>{
+    for(const u of urls){
+      if(window.supabase) break;
+      await load(u);
+    }
+    const ok = initSb();
+    if(ok) wireAuth();
+    _sbLoading = null;
+    return ok;
+  })();
+  return _sbLoading;
+}
 
 function renderAuthUI(){
   const _ar = document.getElementById('adminRow'); if(_ar) _ar.style.display = (currentUser && isAdmin) ? 'flex' : 'none';
@@ -3030,6 +3065,20 @@ document.getElementById('googleModalBtn').onclick = async ()=>{
     L ? 'Google blocks sign-in inside embedded apps. Open the app link in Chrome, or sign in with email and password.'
       : 'جوجل تمنع تسجيل الدخول داخل التطبيقات المدمجة. افتح رابط التطبيق في Chrome، أو سجّل بالبريد وكلمة المرور.',
     '⚠️', false);
+  // داخل WebView جوجل ترفض الدخول: نحاول فتح الموقع في Chrome مباشرة (أندرويد) ثم ننسخ الرابط كحل بديل
+  if(IN_WEBVIEW || /;\s*wv\)|FBAN|FBAV|Instagram|Snapchat|musical_ly|TikTok|Line\//i.test(navigator.userAgent)){
+    const url = 'https://qodoraty1.com/';
+    try{ navigator.clipboard && navigator.clipboard.writeText(url); }catch(e){}
+    showMessage(
+      L ? 'Opening Chrome…' : 'جارٍ فتح Chrome…',
+      L ? 'Google sign-in works in Chrome only. The link was copied — paste it in Chrome if it does not open.'
+        : 'تسجيل جوجل يعمل في Chrome فقط. نسخنا الرابط لك — إن لم يُفتح Chrome فالصقه في المتصفح.',
+      '🌐', false);
+    if(/Android/i.test(navigator.userAgent)){
+      setTimeout(()=>{ try{ window.location.href = 'intent://qodoraty1.com/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end'; }catch(e){} }, 400);
+    }
+    return;
+  }
   const gb = document.getElementById('googleModalBtn'), gl = document.getElementById('googleBtnLabel');
   const gOld = gl.textContent;
   const gReset = ()=>{ gb.disabled = false; gl.textContent = gOld; const sp = gb.querySelector('.spin'); if(sp) sp.remove(); };
@@ -3039,6 +3088,7 @@ document.getElementById('googleModalBtn').onclick = async ()=>{
   try{
     try{ localStorage.setItem('qt_google_pending','1'); }catch(e){}
     const redirectTo = window.location.href.split('#')[0].split('?')[0];
+    if(!sb && !(await ensureSb())){ gReset(); showMessage('تعذّر تحميل خدمة الدخول','تأكد من الإنترنت أو أوقف مانع الإعلانات/الـVPN ثم أعد المحاولة.','⚠️',false); return; }
     const { data, error } = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo, skipBrowserRedirect:true } });
     if(error) throw error;
     if(!data || !data.url){ gReset(); fallbackMsg(); return; }
@@ -3065,6 +3115,10 @@ document.getElementById('authSubmitBtn').onclick = async ()=>{
   const btn = document.getElementById('authSubmitBtn');
   btn.disabled = true;
   document.getElementById('resendConfirmLink').classList.add('hidden');
+  if(!sb && !(await ensureSb())){
+    authSetError('authErrorMsg', 'تعذّر تحميل خدمة الدخول. تأكد من الإنترنت أو أوقف مانع الإعلانات/الـVPN ثم أعد المحاولة.');
+    btn.disabled = false; return;
+  }
   try{
     if(authMode === 'signup'){
       const { error } = await sb.auth.signUp({ email, password, options:{ data:{ name: name || undefined } } });
@@ -3186,7 +3240,11 @@ document.getElementById('signOutBtn').onclick = async ()=>{
   currentUser = null;
   renderAuthUI();
 };
-if(sb){
+let _authWired = false;
+function wireAuth(){
+if(!sb || _authWired) return;
+_authWired = true;
+{
   sb.auth.onAuthStateChange((event, session)=>{
     currentUser = session ? session.user : null;
     renderAuthUI();
@@ -3218,6 +3276,8 @@ if(sb){
     if(currentUser){ cloudPull().then(afterLogin); } else if(isAdmin){ isAdmin = false; renderAuthUI(); }
   });
 }
+}
+wireAuth();
 
 // خطأ راجع من جوجل/Supabase في الرابط (إلغاء، رفض، إعداد ناقص): رسالة واضحة بدل الصمت
 (function(){
