@@ -1,0 +1,72 @@
+{
+ "name": "قدرات وتحصيلي",
+ "short_name": "قدرات",
+ "description": "تدرّب على القدرات والتحصيلي بطريقة ممتعة: 1000 مرحلة بأسئلة متنوعة.",
+ "id": "/",
+ "start_url": "/?source=pwa",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0A1730",
+ "theme_color": "#0A1730",
+ "lang": "ar",
+ "dir": "rtl",
+ "categories": [
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "المتجر",
+   "short_name": "المتجر",
+   "url": "/#store",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "مكتبة الملازم",
+   "short_name": "المكتبة",
+   "url": "/#library",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "إحصائياتي",
+   "short_name": "إحصائياتي",
+   "url": "/#stats",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}
