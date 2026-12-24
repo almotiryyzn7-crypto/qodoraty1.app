@@ -471,6 +471,16 @@
   .store-chip{flex:none; padding:8px 16px; border-radius:20px; border:1px solid rgba(120,120,120,.25); background:var(--card); color:var(--text-dim); font-weight:700; font-size:13px;}
   .store-chip.active{background:var(--gold-500); color:#1b1405; border-color:transparent;}
   .store-grid{display:grid; grid-template-columns:1fr; gap:12px; padding:6px 20px 24px;}
+
+  /* ===== ندرة الصور الشخصية ===== */
+  .r-common{background:linear-gradient(145deg,#19b5a5,#1d6fd8) !important; box-shadow:0 0 0 2px rgba(255,255,255,.18) inset, 0 4px 14px rgba(29,111,216,.35);}
+  .r-rare{background:linear-gradient(145deg,#3b82f6,#7c3aed) !important; box-shadow:0 0 0 2px rgba(255,255,255,.22) inset, 0 4px 16px rgba(124,58,237,.45);}
+  .r-epic{background:linear-gradient(145deg,#a855f7,#ec4899,#f97316) !important; background-size:200% 200% !important; animation:rShift 4s ease infinite; box-shadow:0 0 0 2px rgba(255,255,255,.3) inset, 0 0 18px rgba(236,72,153,.6);}
+  .r-legendary{background:linear-gradient(145deg,#fde047,#f59e0b,#ef4444,#fde047) !important; background-size:300% 300% !important; animation:rShift 3s linear infinite; box-shadow:0 0 0 2px rgba(255,255,255,.45) inset, 0 0 22px rgba(251,191,36,.85);}
+  @keyframes rShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .p-ic.av{width:68px; height:68px; font-size:38px; border-radius:22px; filter:none;}
+  .p-kind.rk-common{color:#2dd4bf} .p-kind.rk-rare{color:#8ab4ff} .p-kind.rk-epic{color:#f472b6} .p-kind.rk-legendary{color:#fbbf24}
+  @media (prefers-reduced-motion:reduce){ .r-epic,.r-legendary{animation:none;} }
   .p-card{display:flex; gap:14px; align-items:center; padding:14px; border-radius:18px; background:linear-gradient(135deg,var(--card),var(--card2)); border:1px solid rgba(120,120,120,.14);}
   .p-ic{flex:none; width:56px; height:56px; border-radius:16px; background:rgba(232,184,75,.14); display:flex; align-items:center; justify-content:center; font-size:30px;}
   .p-body{flex:1; min-width:0;}
@@ -529,6 +539,7 @@
   .store-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:8px; padding:6px 12px 24px;}
   .p-card{flex-direction:column; align-items:stretch; text-align:center; gap:6px; padding:10px 6px; border-radius:14px;}
   .p-ic{width:44px; height:44px; margin:0 auto; font-size:24px; border-radius:12px;}
+  .p-ic.av{width:60px; height:60px; font-size:32px; border-radius:20px;}
   .p-body{flex:none; display:flex; flex-direction:column; align-items:center;}
   .p-kind{font-size:9px; margin-bottom:2px;}
   .p-title{font-size:11.5px; line-height:1.35; min-height:2.7em; margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
@@ -4983,7 +4994,7 @@ async function loadStore(){
       ownedSet = new Set((data||[]).map(r=>r.product_id));
       try{ localStorage.setItem('qt_owned', JSON.stringify([...ownedSet])); }catch(e){}
       if(state.skinId && !ownedSet.has(state.skinId)){ state.skinId=null; state.skinVars=null; }
-      if(state.avatarId && !ownedSet.has(state.avatarId)){ state.avatarId=null; state.avatar=null; }
+      if(state.avatarId && !ownedSet.has(state.avatarId)){ state.avatarId=null; state.avatar=null; state.avatarRarity=null; }
       saveState();
     }catch(e){ console.warn('purchases load failed', e); }
   }
@@ -5006,7 +5017,12 @@ function applyCosmetics(){
     if(n700) put('--card2', n700);
   }
   const av = document.getElementById('avatarBox');
-  if(av) av.textContent = state.avatar || '🧑‍🎓';
+  if(av){ av.textContent = state.avatar || '🧑‍🎓'; let rr = state.avatarRarity;
+    if(!rr && state.avatar && state.avatarId){
+      if(/^(ms_|grand)/.test(state.avatarId)) rr = 'legendary';
+      else { try{ const sp = storeProducts.find(x=>x.id===state.avatarId); rr = (sp&&sp.meta&&sp.meta.rarity)||null; }catch(e){} }
+    }
+    av.className = 'avatar' + (state.avatar && rr ? ' r-'+rr : ''); }
 }
 new MutationObserver(applyCosmetics).observe(document.body, {attributes:true, attributeFilter:['data-theme']});
 (function(){ const _rp = renderProfile; renderProfile = function(){ _rp.apply(this, arguments); applyCosmetics(); }; })();
@@ -5022,6 +5038,7 @@ function renderStore(){
     return;
   }
   const kindLbl = {file:'ملف دراسي', course:'دورة فيديو', skin:'ثيم', avatar:'صورة شخصية', xp:'حزمة نقاط', timer:'مؤقت بطيء'};
+  const rarLbl = {common:'عادي', rare:'نادر', epic:'ملحمي', legendary:'أسطوري'};
   box.innerHTML = list.map(p=>{
     const rep = !!(p.meta && p.meta.repeat), own = !rep && ownedSet.has(p.id), k = kindOf(p);
     let btn;
@@ -5032,8 +5049,9 @@ function renderStore(){
       const on = (k==='skin' && state.skinId===p.id) || (k==='avatar' && state.avatarId===p.id);
       btn = `<button class="p-btn ghost" data-act="use" data-id="${admEsc(p.id)}">${on?'مُفعَّل ✓':'تفعيل'}</button>`;
     }
-    return `<div class="p-card" title="${admEsc(p.description||'')}"><div class="p-ic">${admEsc(p.icon||'🎁')}</div>
-      <div class="p-body"><span class="p-kind">${kindLbl[k]||'عنصر'}</span><h3 class="p-title">${admEsc(p.title)}</h3><p class="p-desc">${admEsc(p.description||'')}</p></div>
+    const rar = k==='avatar' ? ((p.meta&&p.meta.rarity)||'common') : '';
+    return `<div class="p-card" title="${admEsc(p.description||'')}"><div class="p-ic${rar?' av r-'+rar:''}">${admEsc(p.icon||'🎁')}</div>
+      <div class="p-body"><span class="p-kind${rar?' rk-'+rar:''}">${kindLbl[k]||'عنصر'}${rar?' · '+(rarLbl[rar]||''):''}</span><h3 class="p-title">${admEsc(p.title)}</h3><p class="p-desc">${admEsc(p.description||'')}</p></div>
       <div class="p-act">${own?'<div class="p-price" style="color:var(--ok);font-size:12px">✓ مملوك</div>':`<div class="p-price">${admEsc(p.price)} ر.س</div>`}${btn}</div></div>`;
   }).join('');
 }
@@ -5125,8 +5143,8 @@ function useItem(p){
     if(state.skinId===p.id){ state.skinId=null; state.skinVars=null; }
     else { state.skinId=p.id; state.skinVars=(p.meta&&p.meta.vars)||null; setDarkForSkin(); }
   } else if(k==='avatar'){
-    if(state.avatarId===p.id){ state.avatarId=null; state.avatar=null; }
-    else { state.avatarId=p.id; state.avatar=(p.meta&&p.meta.emoji)||null; }
+    if(state.avatarId===p.id){ state.avatarId=null; state.avatar=null; state.avatarRarity=null; }
+    else { state.avatarId=p.id; state.avatar=(p.meta&&p.meta.emoji)||null; state.avatarRarity=(p.meta&&p.meta.rarity)||'common'; }
   }
   saveState(); applyCosmetics(); renderStore();
 }
@@ -5962,7 +5980,7 @@ function maybeGrandPrize(){
   MILESTONES.forEach(m=>{ if(done>=m.at && !state.milestones.includes(m.at)){ state.milestones.push(m.at); state.xp += m.xp; xp += m.xp; last = m; if(m.grand) state.grandPrize = true; } });
   if(!last) return null;
   state.skinId = last.skin.id; state.skinVars = last.skin.vars;
-  state.avatarId = last.avatar.id; state.avatar = last.avatar.emoji;
+  state.avatarId = last.avatar.id; state.avatar = last.avatar.emoji; state.avatarRarity = 'legendary';
   state.theme = 'dark'; document.body.setAttribute('data-theme','dark');
   checkAchievements(); saveState(); try{ applyCosmetics(); }catch(e){}
   return {m:last, xp};
