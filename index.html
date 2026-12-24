@@ -690,9 +690,8 @@
           <span class="plan-name" data-i18n="monthly">شهري</span><span class="plan-price" data-i18n="price10mo">20 ريال/شهر</span>
         </button>
         <button class="plan-chip" id="planYearlyBtn">
-          <span class="plan-badge" data-i18n="save10">وفّر 40 ريال</span>
           <span class="plan-name" data-i18n="yearly">سنوي</span>
-          <span class="plan-price"><span class="plan-old">240</span> <span data-i18n="price110yr">200 ريال/سنة</span></span>
+          <span class="plan-price"><span data-i18n="price110yr">240 ريال/سنة</span></span>
         </button>
       </div>
     </div>
@@ -4333,7 +4332,7 @@ const I18N = {
   price10mo:      {ar:'20 ريال/شهر', en:'20 SAR/month'},
   save10:         {ar:'وفّر 40 ريال', en:'Save 40 SAR'},
   yearly:         {ar:'سنوي', en:'Yearly'},
-  price110yr:     {ar:'200 ريال/سنة', en:'200 SAR/year'},
+  price110yr:     {ar:'240 ريال/سنة', en:'240 SAR/year'},
   plusF1: {ar:'الوصول الفوري لجميع المراحل الـ1000 دون انتظار', en:'Instant access to all 1,000 stages, no waiting'},
   plusF2: {ar:'أداة حذف إجابتين خاطئتين أثناء الحل', en:'Remove-two-wrong-answers tool while solving'},
   plusF3: {ar:'أسئلة وتدريبات إضافية حصرية', en:'Extra exclusive questions and drills'},
@@ -4818,7 +4817,7 @@ saveState = function(){ _origSaveState(); if(currentUser) cloudPush(); };
 // ⚠️ الصق هنا روابط الدفع من لوحة Tap Payments (Payment Links). اترك الرابط فارغًا '' لو لم تنشئه بعد.
 const TAP_LINKS = {
   monthly:     '',   // شهري 20 ريال
-  yearly:      '',   // سنوي 200 ريال
+  yearly:      '',   // سنوي 240 ريال
   ref_monthly: '',   // شهري بخصم رابط المشاركة 14 ريال
   ref_yearly:  '',   // سنوي بخصم رابط المشاركة 168 ريال
   occ_monthly: ''    // شهري بخصم المناسبة 16 ريال (اختياري)
@@ -6313,7 +6312,7 @@ function getActiveOccasion(){
 }
 const PLUS_BASE_PRICE = 20;
 const YEARLY_BASE_PRICE = 240;
-const YEARLY_PRICE = 200; // سعر السنوي بعد الخصم الثابت (قبل الخصم 240)
+const YEARLY_PRICE = 240; // سعر السنوي بلا خصم ثابت (الخصومات: المشاركة والمناسبات فقط)
 function renderPlusScreen(){
   const ctaBtn = document.getElementById('plusCtaBtn');
   const occ = getActiveOccasion();
@@ -6356,10 +6355,9 @@ function renderPlusScreen(){
     priceTag.innerHTML = `<span class="old-price">${base} ${sarShort}</span><span class="amount" id="priceAmount">${disc}</span> ${sarWord} <span class="per">${plan==='yearly'?perYr:perMo}</span>`;
     ctaBtn.textContent = L ? `Subscribe Now — ${disc} SAR/${plan==='yearly'?'year':'month'} (30% off)` : `اشترك الآن — ${disc} ريال/${plan==='yearly'?'سنويًا':'شهريًا'} (خصم 30%)`;
   } else if(plan==='yearly'){
-    banner.classList.remove('hidden');
-    banner.innerHTML = L ? `💰 Save 40 SAR with the yearly plan!` : `💰 وفّر 40 ريال مع الباقة السنوية!`;
-    priceTag.innerHTML = `<span class="old-price">${YEARLY_BASE_PRICE} ${sarShort}</span><span class="amount" id="priceAmount">${YEARLY_PRICE}</span> ${sarWord} <span class="per">${perYr}</span>`;
-    ctaBtn.textContent = L ? `Subscribe Now — ${YEARLY_PRICE} SAR/year (save 40)` : `اشترك الآن — ${YEARLY_PRICE} ريال/سنويًا (وفّر 40 ريال)`;
+    banner.classList.add('hidden');
+    priceTag.innerHTML = `<span class="amount" id="priceAmount">${YEARLY_PRICE}</span> ${sarWord} <span class="per">${perYr}</span>`;
+    ctaBtn.textContent = L ? `Subscribe Now — ${YEARLY_PRICE} SAR/year` : `اشترك الآن — ${YEARLY_PRICE} ريال/سنويًا`;
   } else if(occ){
     const discounted = Math.round(PLUS_BASE_PRICE*0.8);
     banner.classList.remove('hidden');
