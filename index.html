@@ -604,20 +604,6 @@
 
     <div class="home-cols">
     <div class="home-col col-a">
-    <div class="hero guide-hero">
-      <h1 data-i18n="guideTitle">كيف يعمل التطبيق؟</h1>
-      <p class="guide-sub" data-i18n="guideSub">تدرّب على القدرات والتحصيلي عبر مراحل قصيرة تتصاعد صعوبتها تدريجيًا.</p>
-      <ol class="guide-steps">
-        <li><span class="gs-num">1</span><div><b data-i18n="gs1t">أجب وتقدّم</b><span data-i18n="gs1d">في كل مرحلة مجموعة أسئلة؛ حقّق نسبة النجاح المطلوبة لتفتح المرحلة التالية.</span></div></li>
-        <li><span class="gs-num">2</span><div><b data-i18n="gs2t">الوقت والمساعدة</b><span data-i18n="gs2d">لكل سؤال 35 ثانية. زر المساعدة 🆘 يضيف +15 ثانية، وحذف إجابتين والتلميح لمشتركي Plus.</span></div></li>
-        <li><span class="gs-num">3</span><div><b data-i18n="gs3t">اكسب النجوم والشارات</b><span data-i18n="gs3d">من 1 إلى 3 نجوم حسب دقتك، مع نقاط خبرة ترفع مستواك وشارات إنجاز.</span></div></li>
-        <li><span class="gs-num">4</span><div><b data-i18n="gs4t">تدرّب بحرية</b><span data-i18n="gs4d">التدريب السريع بالقسم لا يؤثر على مراحلك، وصفحة إحصائياتي تكشف نقاط قوتك وضعفك.</span></div></li>
-      </ol>
-      <div class="hero-row">
-        <button class="btn-primary" id="continueBtn" data-i18n="continueBtn">أكمل ▶</button>
-      </div>
-    </div>
-
     <div class="exam-card" id="examCard">
       <div><h3 data-i18n="examTitle">🧪 اختبار محاكاة كامل</h3><p data-i18n="examDesc">أسئلة مركّبة · 50 دقيقة · تقرير أداء شامل</p></div>
       <button id="examBtn" data-i18n="start">ابدأ</button>
@@ -5756,7 +5742,7 @@ function drawPathConnections(){
   window.addEventListener('orientationchange', ()=>setTimeout(redraw, 250));
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
 })();
-document.getElementById('continueBtn').onclick = ()=>{ playClick(); startLevel(state.unlocked); };
+
 document.getElementById('adPlusBtn').onclick = ()=>{ playClick(); goToTab('Plus'); };
 document.getElementById('examBtn').onclick = ()=>{ playClick(); if(state.plus) openExamTrackChooser(); else goToTab('Plus'); };
 document.getElementById('examTrackQ').onclick = ()=>{ playClick(); closeExamTrackChooser(); startExam('qudurat'); };
