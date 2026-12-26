@@ -4090,7 +4090,7 @@ QUESTIONS.forEach((q,i)=>{ q._i=i; });
 var QEN = null, QEN_LOADING = false;
 function loadQEN(){
   if(QEN || QEN_LOADING) return; QEN_LOADING = true;
-  fetch('/questions-en.json?v=2').then(r=>r.ok ? r.json() : null).then(j=>{ if(Array.isArray(j) && j.length===QUESTIONS.length) QEN = j; QEN_LOADING = false; }).catch(()=>{ QEN_LOADING = false; });
+  fetch('/questions-en.json?v=3').then(r=>r.ok ? r.json() : null).then(j=>{ if(Array.isArray(j) && j.length>=3000) QEN = j; QEN_LOADING = false; }).catch(()=>{ QEN_LOADING = false; });
 }
 function qLocalize(q, order2){
   const e = (state && state.lang==='en' && QEN) ? QEN[q._i] : null;
