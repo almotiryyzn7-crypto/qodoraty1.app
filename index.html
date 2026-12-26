@@ -322,6 +322,9 @@
   #grandOverlay .g-item span:first-child{font-size:26px;}
   .confetti-piece{position:absolute; top:0; font-size:20px; animation:confettiFall 1.4s ease-in forwards;}
   @keyframes confettiFall{0%{transform:translateY(-10px) rotate(0deg); opacity:1;}100%{transform:translateY(160px) rotate(320deg); opacity:0;}}
+  .hsv{display:block}
+  .help-opt .hi{display:inline-flex;align-items:center;justify-content:center;color:var(--gold-500)}
+  .help-btn{display:flex;align-items:center;justify-content:center}
   .help-btn{background:linear-gradient(160deg,var(--gold-500),#c2913a); color:#241a02;}
   .help-btn[disabled]{opacity:.4; filter:grayscale(.5);}
   .help-panel{margin:8px 20px 0; padding:8px; border-radius:14px; background:var(--card); border:1px solid rgba(120,120,120,.15); display:flex; flex-direction:column; gap:6px;}
@@ -775,12 +778,12 @@
       <button class="close-btn" id="quitBtn">✕</button>
       <div class="qbar"><div class="qbar-fill" id="qbarFill" style="width:0%"></div></div>
       <div class="level-timer" id="levelTimer">05:00</div>
-      <button class="close-btn help-btn" id="helpBtn">🆘</button>
+      <button class="close-btn help-btn" id="helpBtn" aria-label="Help"><svg class="hsv" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg></button>
     </div>
     <div class="help-panel hidden" id="helpPanel">
-      <button class="help-opt" id="optFifty"><span class="hi">🗑️</span><span data-i18n="optFifty">حذف إجابتين خاطئتين</span></button>
-      <button class="help-opt" id="optHint"><span class="hi">💡</span><span data-i18n="optHint">تلميح</span></button>
-      <button class="help-opt" id="optTime"><span class="hi">⏱️</span><span data-i18n="optTime">+15 ثانية</span></button>
+      <button class="help-opt" id="optFifty"><span class="hi"><svg class="hsv" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></span><span data-i18n="optFifty">حذف إجابتين خاطئتين</span></button>
+      <button class="help-opt" id="optHint"><span class="hi"><svg class="hsv" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg></span><span data-i18n="optHint">تلميح</span></button>
+      <button class="help-opt" id="optTime"><span class="hi"><svg class="hsv" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span><span data-i18n="optTime">+15 ثانية</span></button>
     </div>
     <div class="meta-row">
       <span class="cat-badge" id="catBadge"></span>
@@ -791,7 +794,7 @@
     <div class="choices" id="choicesBox"></div>
     <div class="hint-box hidden" id="hintBox"></div>
     <div class="exp-box hidden" id="expBox"></div>
-    <div class="next-wrap hidden" id="nextWrap"><button class="btn-primary" style="width:100%" id="nextBtn">التالي ▶</button></div>
+    <div class="next-wrap hidden" id="nextWrap"><button class="btn-primary" style="width:100%" id="nextBtn" data-i18n="nextQ">التالي ▶</button></div>
   </div>
 
   <!-- ================= RESULT OVERLAY ================= -->
@@ -817,7 +820,7 @@
     <div class="review-list" id="reviewList"></div>
     <div class="result-actions">
       <button class="btn-ghost flex" id="resHome">الرئيسية</button>
-      <button class="btn-primary flex" id="resNext">التالي</button>
+      <button class="btn-primary flex" id="resNext" data-i18n="nextQ2">التالي</button>
     </div>
   </div>
 
@@ -4032,6 +4035,22 @@ const QUESTIONS = [
 {sub:'bio',diff:'medium',q:"الوحدة الوظيفية في الكلية هي",c:["الزغبة", "العصبون", "النفرون (الوحدة الكلوية)", "الحويصلة"],a:2,exp:"النفرون ينقّي الدم ويكوّن البول."},
 {sub:'bio',diff:'advanced',q:"إذا كان تتابع الشريط القالب في DNA هو TGCGCA، فما تتابع mRNA الناتج عن نسخه (قاعدة مقابل كل قاعدة)؟",c:["AGGCGU", "ACGCGT", "ACGCGU", "UGCGCA"],a:2,exp:"عند النسخ تقابل A القاعدة U وتقابل T القاعدة A وتقابل G القاعدة C وC القاعدة G."},
 ];
+QUESTIONS.forEach((q,i)=>{ q._i=i; });
+/* ترجمة الأسئلة للإنجليزية (تُحمَّل عند اختيار English) */
+var QEN = null, QEN_LOADING = false;
+function loadQEN(){
+  if(QEN || QEN_LOADING) return; QEN_LOADING = true;
+  fetch('/questions-en.json?v=1').then(r=>r.ok ? r.json() : null).then(j=>{ if(Array.isArray(j) && j.length===QUESTIONS.length) QEN = j; QEN_LOADING = false; }).catch(()=>{ QEN_LOADING = false; });
+}
+function qLocalize(q, order2){
+  const e = (state && state.lang==='en' && QEN) ? QEN[q._i] : null;
+  const ar = {text:q.q, choices:order2.map(i=>q.c[i]), exp:q.exp};
+  if(!e) return ar;
+  const base = e.c || q.c;
+  const choices = order2.map(i=>base[i]);
+  const ans = base[q.a];
+  return {text:e.q, choices, exp: e.e || ('Correct answer: ' + ans)};
+}
 
 const CATS = {
   quant:{label:'كمي', color:'var(--coral-400)', track:'قدرات'},
@@ -4060,6 +4079,19 @@ const HINTS_GENERIC = {
   bio: 'اربط اسم العضو أو العملية المذكورة بوظيفتها الأساسية المعروفة داخل جسم الكائن الحي.',
 };
 
+const HINTS_EN = {
+  quant:'Write down the known data first, then pick the right relation or formula (ratio, equation, area...) before calculating.',
+  verbal:'Read the whole sentence, find the word the context logically needs, then rule out options that change its meaning.',
+  relations:'Identify the exact relation between the first and second words (tool, workplace, cause and effect...) then apply it to the next pair.',
+  reasoning:'Look for the difference or ratio between each term and the next — is it constant or changing in a pattern?',
+  logic:'Picture or sketch the scenario step by step, and never assume information the question does not state.',
+  math:'Write the right rule or equation first, then substitute the given values step by step.',
+  physics:'Identify the physical law linking the quantities in the question (force, energy, speed...) before substituting.',
+  chem:'Think about the basic properties of the element or substance, and its position or type in the periodic table.',
+  bio:'Link the organ or process named to its main known function inside the living organism.'
+};
+const CATS_EN = {quant:'Quantitative',verbal:'Verbal',relations:'Relations',reasoning:'Reasoning',logic:'Logic',math:'Math',physics:'Physics',chem:'Chemistry',bio:'Biology',general:'General Science'};
+const DIFF_EN = {easy:'Easy',medium:'Medium',hard:'Hard',advanced:'Advanced'};
 const TOTAL_LEVELS = 1000, LEVELS_PER_WORLD = 50, WORLDS = TOTAL_LEVELS/LEVELS_PER_WORLD, Q_PER_LEVEL = 5;
 
 const CAT_ORDER_FULL = ['quant','verbal','relations','reasoning','logic','math','physics','chem','bio','general'];
@@ -4106,9 +4138,9 @@ function pickQuestionsFor(focus, diff, count){
 
   return picked.map(q=>{
     const order2 = shuffle(q.c.map((c,i)=>i));
-    const choices = order2.map(i=>q.c[i]);
     const answer = order2.indexOf(q.a);
-    return {sub:q.sub, diff:q.diff, text:q.q, choices, answer, exp:q.exp, img:q.img};
+    const L = qLocalize(q, order2);
+    return {sub:q.sub, diff:q.diff, text:L.text, choices:L.choices, answer, exp:L.exp, img:q.img};
   });
 }
 
@@ -4368,6 +4400,7 @@ const I18N = {
   tabHome:        {ar:'الرئيسية', en:'Home'},
   tabStore:       {ar:'المتجر', en:'Store'},
   tabProfile:     {ar:'إحصائياتي', en:'My Stats'},
+  nextQ:{ar:'التالي ▶', en:'Next ▶'}, nextQ2:{ar:'التالي', en:'Next'},
   optFifty:       {ar:'حذف إجابتين خاطئتين', en:'Remove two wrong answers'},
   optHint:        {ar:'تلميح', en:'Hint'},
   examPickTitle:  {ar:'اختر نوع الاختبار', en:'Choose the exam type'},
@@ -4393,6 +4426,7 @@ const I18N = {
 };
 function applyLanguage(lang){
   state.lang = lang; saveState();
+  if(lang==='en') loadQEN();
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const key = el.getAttribute('data-i18n');
     const entry = I18N[key];
@@ -5794,7 +5828,7 @@ function openQuiz(){
         clearInterval(levelTimerInterval);
         while(session.idx < session.qs.length){
           const q = session.qs[session.idx];
-          session.results.push({text:q.text, chosen:'(لم تتم الإجابة - انتهى الوقت)', correctText:q.choices[q.answer], correct:false, exp:q.exp, sub:q.sub});
+          session.results.push({text:q.text, chosen:(state.lang==='en' ? '(Not answered — time ran out)' : '(لم تتم الإجابة - انتهى الوقت)'), correctText:q.choices[q.answer], correct:false, exp:q.exp, sub:q.sub});
           recordStat(q.sub, false); recordMistake(q, null);
           session.idx++;
         }
@@ -5844,16 +5878,16 @@ function renderQuestion(){
   updateTimerUI();
   const catInfo = CATS[q.sub];
   const badge = document.getElementById('catBadge');
-  badge.textContent = `${catInfo.track} · ${catInfo.label}`;
+  badge.textContent = state.lang==='en' ? `${catInfo.track==='قدرات'?'Qudurat':'Tahsili'} · ${CATS_EN[q.sub]}` : `${catInfo.track} · ${catInfo.label}`;
   badge.style.background = catInfo.color; badge.style.color = '#08131f';
   const diffB = document.getElementById('diffBadge');
-  diffB.textContent = DIFF_LABEL[q.diff] || 'مختلط';
+  diffB.textContent = state.lang==='en' ? (DIFF_EN[q.diff] || 'Mixed') : (DIFF_LABEL[q.diff] || 'مختلط');
   diffB.style.background = DIFF_COLOR[q.diff] || 'var(--gold-500)'; diffB.style.color='#fff';
   const streakChip = document.getElementById('streakChip');
   if(session.streak>=2){ streakChip.classList.remove('hidden'); streakChip.textContent = `🔥×${session.streak}`; }
   else{ streakChip.classList.add('hidden'); }
 
-  document.getElementById('qText').textContent = q.text;
+  { const qt=document.getElementById('qText'); qt.textContent = q.text; qt.setAttribute('dir', /[\u0600-\u06FF]/.test(q.text) ? 'rtl' : 'ltr'); }
   document.getElementById('nextWrap').classList.add('hidden');
   document.getElementById('expBox').classList.add('hidden');
   document.getElementById('hintBox').classList.add('hidden');
@@ -5882,7 +5916,7 @@ function renderQuestion(){
   q.choices.forEach((choiceText,i)=>{
     const btn=document.createElement('button');
     btn.className='choice';
-    btn.innerHTML=`<span class="letter">${letters[i]}</span><span>${choiceText}</span>`;
+    btn.innerHTML=`<span class="letter">${letters[i]}</span><span dir="auto">${choiceText}</span>`;
     btn.onclick=()=>answerQuestion(i, btn);
     choicesBox.appendChild(btn);
   });
@@ -5899,15 +5933,17 @@ document.getElementById('helpBtn').onclick = ()=>{
   playClick();
   document.getElementById('helpPanel').classList.toggle('hidden');
 };
+const HI_FIFTY = '<svg class="hsv" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>', HI_BULB = '<svg class="hsv" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>', HI_CLOCK = '<svg class="hsv" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>';
 function renderHelpPanel(){
   const q = session.qs[session.idx];
   const fiftyBtn = document.getElementById('optFifty');
   const hintBtn = document.getElementById('optHint');
   const timeBtn = document.getElementById('optTime');
   const lock = state.plus ? '' : '🔒 ';
-  fiftyBtn.innerHTML = `<span class="hi">🗑️</span><span>${lock}حذف إجابتين خاطئتين${state.plus?'':' (Plus)'}</span><span class="cnt">${state.plus ? session.aids.fifty : ''}</span>`;
-  hintBtn.innerHTML = `<span class="hi">💡</span><span>تلميح (50 XP)</span><span class="cnt">${state.xp} XP</span>`;
-  timeBtn.innerHTML = `<span class="hi">⏱️</span><span>+15 ثانية</span><span class="cnt">${session.aids.time}</span>`;
+  const EN_=state.lang==='en';
+  fiftyBtn.innerHTML = `<span class="hi">${HI_FIFTY}</span><span dir="auto">${lock}${EN_?'Remove two wrong answers':'حذف إجابتين خاطئتين'}${state.plus?'':' (Plus)'}</span><span class="cnt">${state.plus ? session.aids.fifty : ''}</span>`;
+  hintBtn.innerHTML = `<span class="hi">${HI_BULB}</span><span dir="auto">${EN_?'Hint (50 XP)':'تلميح (50 XP)'}</span><span class="cnt">${state.xp} XP</span>`;
+  timeBtn.innerHTML = `<span class="hi">${HI_CLOCK}</span><span dir="auto">${EN_?'+15 seconds':'+15 ثانية'}</span><span class="cnt">${session.aids.time}</span>`;
   fiftyBtn.disabled = state.plus && (session.aids.fifty<=0 || session.usedFiftyThisQ);
   hintBtn.disabled = state.xp<50 || session.usedHintThisQ;
   timeBtn.disabled = session.aids.time<=0;
@@ -5940,7 +5976,7 @@ document.getElementById('optHint').onclick = ()=>{
   const q = session.qs[session.idx];
   const hintBox = document.getElementById('hintBox');
   hintBox.classList.remove('hidden');
-  hintBox.innerHTML = `<b>💡 تلميح:</b> ${HINTS_GENERIC[q.sub] || 'فكّر في المعطيات المذكورة بالسؤال خطوة بخطوة.'}`;
+  hintBox.innerHTML = state.lang==='en' ? `<b>💡 Hint:</b> ${HINTS_EN[q.sub] || 'Think through the given information step by step.'}` : `<b>💡 تلميح:</b> ${HINTS_GENERIC[q.sub] || 'فكّر في المعطيات المذكورة بالسؤال خطوة بخطوة.'}`;
   state.xp -= 50;
   saveState();
   session.usedHintThisQ = true;
@@ -6004,9 +6040,10 @@ function answerQuestion(choiceIdx, btnEl){
   const expBox = document.getElementById('expBox');
   expBox.classList.remove('hidden');
   let expTitle;
-  if(correct) expTitle = '✓ إجابة صحيحة';
-  else if(timedOut) expTitle = '⏱️ انتهى الوقت! الإجابة الصحيحة: ' + q.choices[q.answer];
-  else expTitle = '✗ الإجابة الصحيحة: ' + q.choices[q.answer];
+  const EN_=state.lang==='en';
+  if(correct) expTitle = EN_ ? '✓ Correct answer' : '✓ إجابة صحيحة';
+  else if(timedOut) expTitle = EN_ ? '⏱️ Time is up! Correct answer: ' + q.choices[q.answer] : '⏱️ انتهى الوقت! الإجابة الصحيحة: ' + q.choices[q.answer];
+  else expTitle = EN_ ? '✗ Correct answer: ' + q.choices[q.answer] : '✗ الإجابة الصحيحة: ' + q.choices[q.answer];
   expBox.innerHTML = `<b>${expTitle}</b><br>${q.exp||''}`;
 
   document.getElementById('nextWrap').classList.remove('hidden');
@@ -6636,7 +6673,8 @@ function pickSectionSet(sub, count){
   const rng = seededRng(hashStr(sub+'|'+sectionWindowIndex()));
   return seededShuffle(base, rng).slice(0,count).map(q=>{
     const order2 = seededShuffle(q.c.map((c,i)=>i), rng);
-    return {sub:q.sub, diff:q.diff, text:q.q, choices:order2.map(i=>q.c[i]), answer:order2.indexOf(q.a), exp:q.exp, img:q.img};
+    const L = qLocalize(q, order2);
+    return {sub:q.sub, diff:q.diff, text:L.text, choices:L.choices, answer:order2.indexOf(q.a), exp:L.exp, img:q.img};
   });
 }
 let _lastSectionWindow = sectionWindowIndex();
