@@ -732,20 +732,20 @@
 
   <!-- ================= STORE ================= -->
   <div class="screen" id="screenStore">
-    <div class="store-head"><h2>🛍️ المتجر</h2><p>عناصر لتخصيص تطبيقك. الدفع آمن عبر Tap.</p></div>
+    <div class="store-head"><h2 data-i18n="storeTitle">🛍️ المتجر</h2><p data-i18n="storeSub">عناصر لتخصيص تطبيقك. الدفع آمن عبر Tap.</p></div>
     <div class="store-chips" id="storeChips">
-      <button class="store-chip active" data-f="all">الكل</button>
-      <button class="store-chip" data-f="file">📚 الملفات</button>
-      <button class="store-chip" data-f="xp">حزم XP</button>
-      <button class="store-chip" data-f="timer">المؤقت ×0.5</button>
-      <button class="store-chip" data-f="skin">الثيمات</button>
-      <button class="store-chip" data-f="avatar">الصور الشخصية</button>
+      <button class="store-chip active" data-f="all" data-i18n="chAll">الكل</button>
+      <button class="store-chip" data-f="file" data-i18n="chFile">📚 الملفات</button>
+      <button class="store-chip" data-f="xp" data-i18n="chXp">حزم XP</button>
+      <button class="store-chip" data-f="timer" data-i18n="chTimer">المؤقت ×0.5</button>
+      <button class="store-chip" data-f="skin" data-i18n="chSkin">الثيمات</button>
+      <button class="store-chip" data-f="avatar" data-i18n="chAvatar">الصور الشخصية</button>
     </div>
     <div class="ad-slot" data-ad="store"></div>
     <div class="promo-box" data-promo></div>
     <div class="store-wallet" id="storeWallet"></div>
     <div class="store-grid" id="storeList"></div>
-    <div style="text-align:center; padding:0 20px 28px"><button class="p-btn hidden" id="storeMore" style="padding:11px 28px">عرض المزيد</button></div>
+    <div style="text-align:center; padding:0 20px 28px"><button class="p-btn hidden" id="storeMore" style="padding:11px 28px" data-i18n="storeMore">عرض المزيد</button></div>
   </div>
 
   <div class="overlay hidden" id="fileOverlay">
@@ -766,7 +766,7 @@
     <button class="tab-btn active" data-tab="Home"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span><span data-i18n="tabHome">الرئيسية</span></button>
     <button class="tab-btn" data-tab="Profile"><span class="ic"><svg viewBox="0 0 24 24"><line x1="5" y1="20" x2="5" y2="12"/><line x1="12" y1="20" x2="12" y2="5"/><line x1="19" y1="20" x2="19" y2="9"/></svg></span><span data-i18n="tabProfile">إحصائياتي</span></button>
     <button class="tab-btn" data-tab="Plus"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg></span>Plus</button>
-    <button class="tab-btn" data-tab="Store"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></span>المتجر</button>
+    <button class="tab-btn" data-tab="Store"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></span><span data-i18n="tabStore">المتجر</span></button>
   </div>
 
   <!-- ================= QUIZ OVERLAY ================= -->
@@ -4305,6 +4305,8 @@ if(!state.lang) state.lang = 'ar';
    تبديل لغة الواجهة (عربي/إنجليزي) — واجهة فقط، الأسئلة تبقى عربي
    ========================================================= */
 const I18N = {
+  storeTitle:{ar:'🛍️ المتجر', en:'🛍️ Store'}, storeSub:{ar:'عناصر لتخصيص تطبيقك. الدفع آمن عبر Tap.', en:'Items to customize your app. Secure payment via Tap.'},
+  chAll:{ar:'الكل', en:'All'}, chFile:{ar:'📚 الملفات', en:'📚 Files'}, chXp:{ar:'حزم XP', en:'XP packs'}, chTimer:{ar:'المؤقت ×0.5', en:'Timer ×0.5'}, chSkin:{ar:'الثيمات', en:'Themes'}, chAvatar:{ar:'الصور الشخصية', en:'Avatars'}, storeMore:{ar:'عرض المزيد', en:'Show more'},
   loading:        {ar:'جاري التحميل...', en:'Loading...'},
   brandName:      {ar:'قدرات وتحصيلي', en:'Qudurat &amp; Tahsili'},
   brandSub:       {ar:'تدرّب. تدرّج. تفوّق.', en:'Practice. Progress. Excel.'},
@@ -4364,6 +4366,7 @@ const I18N = {
   ctaMonthly:     {ar:'اشترك الآن — 20 ريال/شهريًا', en:'Subscribe Now — 20 SAR/month'},
   demoNote:       {ar:'🔒 دفع آمن عبر Tap — مدى وApple Pay وفيزا وماستركارد.', en:'🔒 Secure payment via Tap — mada, Apple Pay, Visa and Mastercard.'},
   tabHome:        {ar:'الرئيسية', en:'Home'},
+  tabStore:       {ar:'المتجر', en:'Store'},
   tabProfile:     {ar:'إحصائياتي', en:'My Stats'},
   optFifty:       {ar:'حذف إجابتين خاطئتين', en:'Remove two wrong answers'},
   optHint:        {ar:'تلميح', en:'Hint'},
@@ -4400,6 +4403,8 @@ function applyLanguage(lang){
   const langBtn = document.getElementById('langBtn');
   if(langBtn) langBtn.textContent = lang==='en' ? 'AR' : 'EN';
   try{ renderPlusScreen(); }catch(e){}
+  try{ renderPromoBoxes(); }catch(e){}
+  try{ if(typeof storeProducts!=='undefined'){ renderStore(); renderWallet(); } }catch(e){}
   // أسئلة البنك وبعض الأقسام المولّدة ديناميكيًا (التدريب الحي، صفحة التقدّم) تبقى بالعربي في هذه المرحلة
 }
 document.getElementById('langBtn').onclick = ()=>{
@@ -4991,6 +4996,75 @@ document.getElementById('themeBtn').onclick = ()=>{
    ========================================================= */
 let storeProducts = [], ownedSet = new Set(), storeFilter = 'all', storeLoaded = false, _buyBusy = false, storeLimit = 1000, lastClaimed = [];
 try{ JSON.parse(localStorage.getItem('qt_owned')||'[]').forEach(x=>ownedSet.add(x)); }catch(e){}
+/* ---------- ترجمة المتجر وصفحة Plus ---------- */
+const STR_EN = {
+ 'لا توجد منتجات في هذا القسم حاليًا.<br>سنضيف المزيد قريبًا.':'No products in this section yet.<br>More coming soon.',
+ 'تعذّر تحميل المتجر. تحقق من الاتصال ثم أعد المحاولة.<br>':'Could not load the store. Check your connection and try again.<br>',
+ 'إعادة المحاولة':'Try again',
+ 'إعلان':'Ad','ملف دراسي':'Study file','دورة فيديو':'Video course','ثيم':'Theme','صورة شخصية':'Avatar','حزمة نقاط':'Points pack','مؤقت بطيء':'Slow timer','عنصر':'Item',
+ 'عادي':'Common','نادر':'Rare','ملحمي':'Epic','أسطوري':'Legendary',
+ 'اشترِ':'Buy','📖 افتح الملف':'📖 Open file','ابدأ التعلم':'Start learning','مُفعَّل ✓':'Active ✓','تفعيل':'Activate','✓ مملوك':'✓ Owned','ر.س':'SAR',
+ 'مرحلة':'stages','دائم':'permanent','حتى':'until','⚡ خبرتك:':'⚡ Your XP:','⏳ المؤقت البطيء:':'⏳ Slow timer:','لا رصيد حاليًا':'no balance',
+ 'مفعّل — اضغط للإيقاف':'On — tap to turn off','متوقف — اضغط للتفعيل':'Off — tap to turn on',
+ 'تمت إضافة مشترياتك 🎉':'Your purchases were added 🎉',
+ 'لديك كود خصم؟':'Have a discount code?','تطبيق':'Apply',
+ 'أدخل الكود':'Enter the code','اكتب كود الخصم في الخانة ثم اضغط تطبيق.':'Type the discount code in the box, then tap Apply.',
+ 'سجّل الدخول أولًا':'Sign in first','سجّل دخولك لتطبيق كود الخصم.':'Sign in to apply a discount code.',
+ 'تم تطبيق الكود 🎉':'Code applied 🎉',
+ 'الكود غير صحيح':'Invalid code','تأكد من كتابة الكود بشكل صحيح.':'Check that you typed the code correctly.',
+ 'تعذّر التحقق من الكود':'Could not verify the code','حاول مرة أخرى بعد قليل.':'Please try again shortly.','تحقق من الاتصال وحاول مرة أخرى.':'Check your connection and try again.',
+ 'سجّل دخولك حتى يُربط المنتج بحسابك.':'Sign in so the product is linked to your account.',
+ 'تملك هذا المنتج':'You already own this','حدّث المتجر لتراه ضمن مشترياتك.':'Refresh the store to see it in your purchases.',
+ 'جارٍ فتح صفحة الدفع':'Opening payment page','يُفعَّل المنتج تلقائيًا بعد نجاح الدفع.':'The product activates automatically after payment.',
+ 'الكود لم يعد صالحًا':'The code is no longer valid','أُزيل الكود، يمكنك المحاولة بالسعر العادي.':'The code was removed. You can try at the regular price.',
+ 'تعذّر بدء الدفع':'Could not start payment','رمز الخطأ: ':'Error: ',
+ 'الفيديو غير متاح بعد.':'Video not available yet.','جارٍ التحميل…':'Loading…',
+ 'لا يوجد محتوى بعد. تأكد أنك سجّلت بالحساب الذي اشتريت به.':'No content yet. Make sure you are signed in with the account you bought with.',
+ 'تعذّر تحميل الملف. تأكد أنك سجّلت بالحساب الذي اشتريت به.':'Could not load the file. Make sure you are signed in with the account you bought with.',
+};
+function X(ar){ return (state.lang==='en' && STR_EN[ar]) ? STR_EN[ar] : ar; }
+const TITLE_EN = {
+ 'ثيم الزمرد':'Emerald theme','ثيم الغروب':'Sunset theme','ثيم الأسود العميق':'Deep Black theme','ثيم ياقوت':'Ruby theme','ثيم جمر':'Ember theme','ثيم قرميد':'Terracotta theme','ثيم نحاس':'Copper theme','ثيم عسل':'Honey theme','ثيم زيتون':'Olive theme','ثيم غابة':'Forest theme','ثيم صنوبر':'Pine theme','ثيم نعناع':'Mint theme','ثيم تركواز':'Turquoise theme','ثيم فيروز':'Cyan theme','ثيم سماوي':'Sky theme','ثيم محيط':'Ocean theme','ثيم لازورد':'Lapis theme','ثيم كحلي ملكي':'Royal Navy theme','ثيم نيلي':'Indigo theme','ثيم بنفسج':'Violet theme','ثيم أرجوان':'Purple theme','ثيم توت':'Berry theme','ثيم ورد داكن':'Dark Rose theme','ثيم عنّابي':'Maroon theme','ثيم شفق':'Twilight theme',
+ 'صورة الأسد':'Lion avatar','صورة الصقر':'Falcon avatar','صورة الصاروخ':'Rocket avatar','صورة الذئب':'Wolf avatar','صورة النمر':'Tiger avatar','صورة الحصان الأصيل':'Noble Horse avatar','صورة الجمل':'Camel avatar','صورة البومة الحكيمة':'Wise Owl avatar','صورة التنين':'Dragon avatar','صورة الثعلب':'Fox avatar','صورة الدلفين':'Dolphin avatar','صورة القرش':'Shark avatar','صورة الدب':'Bear avatar','صورة الباندا':'Panda avatar','صورة الحصان الأسطوري':'Unicorn avatar','صورة العقل المفكر':'Thinking Brain avatar','صورة المتخرج':'Graduate avatar','صورة البطل':'Champion avatar','صورة التاج':'Crown avatar','صورة الشعلة':'Flame avatar','صورة البرق':'Lightning avatar','صورة النجمة':'Star avatar','صورة الماسة':'Diamond avatar','صورة العبقري':'Genius avatar','صورة الروبوت':'Robot avatar',
+ 'الكوول':'The Cool One','المتحمّس':'The Hyped','الهدف':'Bullseye','اللاعب المحترف':'Pro Gamer','أليان الألعاب':'Game Alien','الديناصور':'Dino','النينجا':'Ninja','سيارة السباق':'Race Car','المركز الأول':'First Place','الكوكب':'Planet','البطل الخارق':'Superhero','رائد الفضاء':'Astronaut','المذنّب':'Comet','المارد':'Genie',
+ 'خطة مذاكرة 30 يومًا ونصائح الاختبار':'30-day study plan','ملزمة التحصيلي: الأحياء':'Tahsili Biology Notes','ملزمة التحصيلي: الرياضيات':'Tahsili Math Notes','ملزمة التحصيلي: الفيزياء':'Tahsili Physics Notes','ملزمة التحصيلي: الكيمياء':'Tahsili Chemistry Notes','ملزمة القدرات: الكمي':'Qudurat Quant Notes','ملزمة القدرات: اللفظي':'Qudurat Verbal Notes','دورة التحصيلي: الرياضيات':'Tahsili course: Math','دورة الكمي الشاملة':'Complete Quantitative course'
+};
+const DESC_EN = {
+ 'خطة مذاكرة 30 يومًا ونصائح الاختبار':'A ready weekly schedule, an error-notebook method and exam-day instructions.',
+ 'ملزمة التحصيلي: الأحياء':'Cells, division, genetics, metabolism, body systems and environment.',
+ 'ملزمة التحصيلي: الرياضيات':'Derivatives, integrals, trigonometry, logarithms, vectors and conic sections.',
+ 'ملزمة التحصيلي: الفيزياء':'Laws of motion, forces, energy, electricity and waves.',
+ 'ملزمة التحصيلي: الكيمياء':'The mole, periodic table, bonds, acids, gases and organic chemistry.',
+ 'ملزمة القدرات: الكمي':'Ratios, algebra, geometry, statistics and speed tricks in focused pages.',
+ 'ملزمة القدرات: اللفظي':'Strategies for analogies, sentence completion, contextual errors, odd word and reading.',
+ 'دورة التحصيلي: الرياضيات':'A simplified explanation of the Tahsili math curriculum with examples.',
+ 'دورة الكمي الشاملة':'Video lessons on the quantitative rules and fast-solving methods.',
+ 'الكوول':'A confident look for every high achiever.','المتحمّس':'Enthusiasm that never fades while studying.','الهدف':'Aim straight for the full mark.','اللاعب المحترف':'For those who treat stages like a tournament.','أليان الألعاب':'From another world to break the records.','الديناصور':'Strong and steady, never extinct from the top.','النينجا':'Fast, calm and precise.','سيارة السباق':'A fast start toward the finish line.','المركز الأول':'A medal for those who settle for nothing less than first.','الكوكب':'Your own orbit around the top.','البطل الخارق':'A superpower in solving questions.','رائد الفضاء':'Your goal is beyond the sky.','المذنّب':'Races ahead and leaves a bright trail.','المارد':'Your wishes for grades come true.'
+};
+function pTitle(p){
+  const m = p.meta||{};
+  if(state.lang!=='en') return p.title;
+  if(m.title_en) return m.title_en;
+  if(TITLE_EN[p.title]) return TITLE_EN[p.title];
+  let r;
+  if((r=/^حزمة ([\d,]+) XP$/.exec(p.title))) return r[1]+' XP pack';
+  if((r=/^مؤقت ×([\d.]+) — (\d+) (?:مراحل|مرحلة)$/.exec(p.title))) return 'Timer ×'+r[1]+' · '+r[2]+' stages';
+  if((r=/^مؤقت ×([\d.]+) — (\d+) يومًا$/.exec(p.title))) return 'Timer ×'+r[1]+' · '+r[2]+' days';
+  if((r=/^مؤقت ×([\d.]+) — دائم$/.exec(p.title))) return 'Timer ×'+r[1]+' · Forever';
+  return p.title;
+}
+function pDesc(p){
+  const m = p.meta||{};
+  if(state.lang!=='en') return p.description||'';
+  if(m.description_en) return m.description_en;
+  if(DESC_EN[p.title]) return DESC_EN[p.title];
+  const k = p.sub||'';
+  if(k==='avatar'){ const n = pTitle(p).replace(/ avatar$/,''); return 'Change your profile picture to '+n.charAt(0).toLowerCase()+n.slice(1)+'.'; }
+  if(k==='skin') return 'Restyle the app with this color theme (works in dark mode).';
+  if(k==='xp') return 'Experience points added to your account right after payment to raise your level.';
+  if(k==='timer') return 'Question time passes more slowly, giving you extra time to think. Applies to stages and practice.';
+  return '';
+}
 function kindOf(p){ return p.kind==='course' ? (p.sub==='file' ? 'file' : 'course') : (p.sub||'item'); }
 async function loadStore(){
   if(!sb) { renderStore(); return; }
@@ -5045,25 +5119,25 @@ function renderStore(){
   renderWallet();
   { const mb = document.getElementById('storeMore'); if(mb) mb.classList.toggle('hidden', all.length <= storeLimit); }
   if(!list.length){
-    box.innerHTML = `<div class="store-empty" style="grid-column:1/-1">${storeLoaded ? 'لا توجد منتجات في هذا القسم حاليًا.<br>سنضيف المزيد قريبًا.' : 'تعذّر تحميل المتجر. تحقق من الاتصال ثم أعد المحاولة.<br><button class="p-btn" style="margin-top:12px;padding:10px 22px" onclick="loadStore()">إعادة المحاولة</button>'}</div>`;
+    box.innerHTML = `<div class="store-empty" style="grid-column:1/-1">${storeLoaded ? X('لا توجد منتجات في هذا القسم حاليًا.<br>سنضيف المزيد قريبًا.') : X('تعذّر تحميل المتجر. تحقق من الاتصال ثم أعد المحاولة.<br>')+'<button class="p-btn" style="margin-top:12px;padding:10px 22px" onclick="loadStore()">'+X('إعادة المحاولة')+'</button>'}</div>`;
     return;
   }
-  const kindLbl = {file:'ملف دراسي', course:'دورة فيديو', skin:'ثيم', avatar:'صورة شخصية', xp:'حزمة نقاط', timer:'مؤقت بطيء'};
-  const rarLbl = {common:'عادي', rare:'نادر', epic:'ملحمي', legendary:'أسطوري'};
+  const kindLbl = {file:X('ملف دراسي'), course:X('دورة فيديو'), skin:X('ثيم'), avatar:X('صورة شخصية'), xp:X('حزمة نقاط'), timer:X('مؤقت بطيء')};
+  const rarLbl = {common:X('عادي'), rare:X('نادر'), epic:X('ملحمي'), legendary:X('أسطوري')};
   box.innerHTML = list.map(p=>{
     const rep = !!(p.meta && p.meta.repeat), own = !rep && ownedSet.has(p.id), k = kindOf(p);
     let btn;
-    if(!own) btn = `<button class="p-btn" data-act="buy" data-id="${admEsc(p.id)}">اشترِ</button>`;
-    else if(k==='file') btn = `<button class="p-btn ghost" data-act="openfile" data-id="${admEsc(p.id)}">📖 افتح الملف</button>`;
-    else if(k==='course') btn = `<button class="p-btn ghost" data-act="open" data-id="${admEsc(p.id)}">ابدأ التعلم</button>`;
+    if(!own) btn = `<button class="p-btn" data-act="buy" data-id="${admEsc(p.id)}">${X('اشترِ')}</button>`;
+    else if(k==='file') btn = `<button class="p-btn ghost" data-act="openfile" data-id="${admEsc(p.id)}">${X('📖 افتح الملف')}</button>`;
+    else if(k==='course') btn = `<button class="p-btn ghost" data-act="open" data-id="${admEsc(p.id)}">${X('ابدأ التعلم')}</button>`;
     else {
       const on = (k==='skin' && state.skinId===p.id) || (k==='avatar' && state.avatarId===p.id);
-      btn = `<button class="p-btn ghost" data-act="use" data-id="${admEsc(p.id)}">${on?'مُفعَّل ✓':'تفعيل'}</button>`;
+      btn = `<button class="p-btn ghost" data-act="use" data-id="${admEsc(p.id)}">${on?X('مُفعَّل ✓'):X('تفعيل')}</button>`;
     }
     const rar = k==='avatar' ? ((p.meta&&p.meta.rarity)||'common') : '';
-    return `<div class="p-card" title="${admEsc(p.description||'')}"><div class="p-ic${rar?' av r-'+rar:''}">${admEsc(p.icon||'🎁')}</div>
-      <div class="p-body"><span class="p-kind${rar?' rk-'+rar:''}">${kindLbl[k]||'عنصر'}${rar?' · '+(rarLbl[rar]||''):''}</span><h3 class="p-title">${admEsc(p.title)}</h3><p class="p-desc">${admEsc(p.description||'')}</p></div>
-      <div class="p-act">${own?'<div class="p-price" style="color:var(--ok);font-size:12px">✓ مملوك</div>':`<div class="p-price">${PROMO ? '<s style="opacity:.5;font-size:.8em">'+admEsc(p.price)+'</s> '+promoPrice(p.price) : admEsc(p.price)} ر.س</div>`}${btn}</div></div>`;
+    return `<div class="p-card" title="${admEsc(pDesc(p))}"><div class="p-ic${rar?' av r-'+rar:''}">${admEsc(p.icon||'🎁')}</div>
+      <div class="p-body"><span class="p-kind${rar?' rk-'+rar:''}">${kindLbl[k]||X('عنصر')}${rar?' · '+(rarLbl[rar]||''):''}</span><h3 class="p-title">${admEsc(pTitle(p))}</h3><p class="p-desc">${admEsc(pDesc(p))}</p></div>
+      <div class="p-act">${own?'<div class="p-price" style="color:var(--ok);font-size:12px">'+X('✓ مملوك')+'</div>':`<div class="p-price">${PROMO ? '<s style="opacity:.5;font-size:.8em">'+admEsc(p.price)+'</s> '+promoPrice(p.price) : admEsc(p.price)} ${X('ر.س')}</div>`}${btn}</div></div>`;
   }).join('');
 }
 document.getElementById('storeChips').onclick = (e)=>{
@@ -5092,11 +5166,11 @@ function renderWallet(){
   if(storeFilter!=='timer' && storeFilter!=='xp' && storeFilter!=='all'){ el.style.display='none'; return; }
   el.style.display='';
   const ch = state.timerCharges || {}, parts = [];
-  Object.keys(ch).sort().forEach(k=>{ if(ch[k]>0) parts.push(`×${k}: <b>${ch[k]}</b> مرحلة`); });
-  if(timerPassActive()) parts.push(state.timerPass.until===null ? '⌛ مؤقت ×'+state.timerPass.speed+' <b>دائم</b>' : '⌛ مؤقت ×'+state.timerPass.speed+' حتى <b>'+new Date(state.timerPass.until).toLocaleDateString('ar-SA')+'</b>');
+  Object.keys(ch).sort().forEach(k=>{ if(ch[k]>0) parts.push(`×${k}: <b>${ch[k]}</b> ${X('مرحلة')}`); });
+  if(timerPassActive()) parts.push(state.timerPass.until===null ? '⌛ '+(state.lang==='en'?'Timer':'مؤقت')+' ×'+state.timerPass.speed+' <b>'+X('دائم')+'</b>' : '⌛ '+(state.lang==='en'?'Timer':'مؤقت')+' ×'+state.timerPass.speed+' '+X('حتى')+' <b>'+new Date(state.timerPass.until).toLocaleDateString(state.lang==='en'?'en-GB':'ar-SA')+'</b>');
   const on = state.timerOn !== false;
-  el.innerHTML = `⚡ خبرتك: <b>${state.xp||0}</b> XP<br>⏳ المؤقت البطيء: ${parts.length ? parts.join(' · ') : 'لا رصيد حاليًا'}`
-    + (parts.length ? ` <button class="tg" id="timerToggle">${on?'مفعّل — اضغط للإيقاف':'متوقف — اضغط للتفعيل'}</button>` : '');
+  el.innerHTML = `${X('⚡ خبرتك:')} <b>${state.xp||0}</b> XP<br>${X('⏳ المؤقت البطيء:')} ${parts.length ? parts.join(' · ') : X('لا رصيد حاليًا')}`
+    + (parts.length ? ` <button class="tg" id="timerToggle">${on?X('مفعّل — اضغط للإيقاف'):X('متوقف — اضغط للتفعيل')}</button>` : '');
   const tg = document.getElementById('timerToggle');
   if(tg) tg.onclick = ()=>{ state.timerOn = !(state.timerOn !== false); saveState(); renderWallet(); };
 }
@@ -5121,15 +5195,15 @@ async function claimPurchases(){
     rows.forEach(r=>{
       const m = r.meta || {}; lastClaimed.push(r.id);
       if(m.xp){ state.xp = (state.xp||0) + m.xp; xpAdd += m.xp; }
-      else if(m.speed && m.uses){ state.timerCharges = state.timerCharges || {}; const k = String(m.speed); state.timerCharges[k] = (state.timerCharges[k]||0) + m.uses; notes.push('+'+m.uses+' مرحلة بمؤقت ×'+m.speed); }
-      else if(m.speed && m.days){ const base = (timerPassActive() && state.timerPass.until) ? state.timerPass.until : Date.now(); state.timerPass = {speed:m.speed, until: base + m.days*86400000}; notes.push('مؤقت ×'+m.speed+' لمدة '+m.days+' يومًا'); }
-      else if(m.speed && m.permanent){ state.timerPass = {speed:m.speed, until:null}; notes.push('مؤقت ×'+m.speed+' دائم'); }
+      else if(m.speed && m.uses){ state.timerCharges = state.timerCharges || {}; const k = String(m.speed); state.timerCharges[k] = (state.timerCharges[k]||0) + m.uses; notes.push(state.lang==='en' ? '+'+m.uses+' stages with timer ×'+m.speed : '+'+m.uses+' مرحلة بمؤقت ×'+m.speed); }
+      else if(m.speed && m.days){ const base = (timerPassActive() && state.timerPass.until) ? state.timerPass.until : Date.now(); state.timerPass = {speed:m.speed, until: base + m.days*86400000}; notes.push(state.lang==='en' ? 'Timer ×'+m.speed+' for '+m.days+' days' : 'مؤقت ×'+m.speed+' لمدة '+m.days+' يومًا'); }
+      else if(m.speed && m.permanent){ state.timerPass = {speed:m.speed, until:null}; notes.push(state.lang==='en' ? 'Timer ×'+m.speed+' permanent' : 'مؤقت ×'+m.speed+' دائم'); }
     });
     if(rows.length){
       saveState();
       try{ renderHome(); renderProfile(); }catch(e){}
       if(xpAdd) notes.unshift('+'+xpAdd+' XP');
-      try{ playSubscribe(); showToast('تمت إضافة مشترياتك 🎉', notes.join(' · ')); }catch(e){}
+      try{ playSubscribe(); showToast(X('تمت إضافة مشترياتك 🎉'), notes.join(' · ')); }catch(e){}
     }
   }catch(e){ console.warn('claim failed: ' + ((e && e.message) || e)); }
 }
@@ -5166,8 +5240,8 @@ function savePromo(){ try{ if(PROMO) localStorage.setItem('qt_promo', JSON.strin
 function promoPrice(price){ const n = Number(price); if(!PROMO) return n; return Math.round(n*(1-PROMO.pct/100)*100)/100; }
 function renderPromoBoxes(){
   document.querySelectorAll('[data-promo]').forEach(b=>{
-    if(PROMO) b.innerHTML = `<div class="promo-on">🏷️ كود <b>${admEsc(PROMO.code)}</b> مفعّل — خصم ${PROMO.pct}% <button class="promo-x" type="button">إزالة</button></div>`;
-    else b.innerHTML = `<div class="promo-row"><input class="promo-in" placeholder="لديك كود خصم؟" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="promo-ap" type="button">تطبيق</button></div>`;
+    if(PROMO) b.innerHTML = (state.lang==='en' ? `<div class="promo-on">🏷️ Code <b>${admEsc(PROMO.code)}</b> applied — ${PROMO.pct}% off <button class="promo-x" type="button">Remove</button></div>` : `<div class="promo-on">🏷️ كود <b>${admEsc(PROMO.code)}</b> مفعّل — خصم ${PROMO.pct}% <button class="promo-x" type="button">إزالة</button></div>`);
+    else b.innerHTML = `<div class="promo-row"><input class="promo-in" placeholder="${X('لديك كود خصم؟')}" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="promo-ap" type="button">${X('تطبيق')}</button></div>`;
   });
 }
 function refreshPromoViews(){ renderPromoBoxes(); try{ renderPlusScreen(); }catch(e){} try{ renderStore(); }catch(e){} }
@@ -5181,8 +5255,8 @@ document.addEventListener('click', async (e)=>{
   const ap = e.target.closest('.promo-ap'); if(!ap) return;
   const box = ap.closest('[data-promo]'), inp = box && box.querySelector('.promo-in');
   const code = (inp && inp.value || '').trim();
-  if(!code){ showToast('أدخل الكود', 'اكتب كود الخصم في الخانة ثم اضغط تطبيق.'); return; }
-  if(!sb || !currentUser){ showToast('سجّل الدخول أولًا', 'سجّل دخولك لتطبيق كود الخصم.'); openLoginModal(); return; }
+  if(!code){ showToast(X('أدخل الكود'), X('اكتب كود الخصم في الخانة ثم اضغط تطبيق.')); return; }
+  if(!sb || !currentUser){ showToast(X('سجّل الدخول أولًا'), X('سجّل دخولك لتطبيق كود الخصم.')); openLoginModal(); return; }
   playClick(); ap.disabled = true;
   try{
     const { data:{ session } } = await sb.auth.getSession();
@@ -5192,21 +5266,21 @@ document.addEventListener('click', async (e)=>{
     const d = await res.json().catch(()=>({}));
     if(res.ok && d.valid && d.percent>0){
       PROMO = { code, pct: d.percent }; savePromo(); playAchievement();
-      showToast('تم تطبيق الكود 🎉', `خصم ${d.percent}% على مشترياتك واشتراكك.`);
+      showToast(X('تم تطبيق الكود 🎉'), state.lang==='en' ? `${d.percent}% off your purchases and subscription.` : `خصم ${d.percent}% على مشترياتك واشتراكك.`);
       refreshPromoViews();
     } else if(res.ok){
-      showToast('الكود غير صحيح', 'تأكد من كتابة الكود بشكل صحيح.');
+      showToast(X('الكود غير صحيح'), X('تأكد من كتابة الكود بشكل صحيح.'));
     } else {
-      showToast('تعذّر التحقق من الكود', 'حاول مرة أخرى بعد قليل.');
+      showToast(X('تعذّر التحقق من الكود'), X('حاول مرة أخرى بعد قليل.'));
     }
-  }catch(err){ showToast('تعذّر التحقق من الكود', 'تحقق من الاتصال وحاول مرة أخرى.'); }
+  }catch(err){ showToast(X('تعذّر التحقق من الكود'), X('تحقق من الاتصال وحاول مرة أخرى.')); }
   finally{ ap.disabled = false; }
 });
 renderPromoBoxes(); if(PROMO){ try{ refreshPromoViews(); }catch(e){} }
 
 async function buyProduct(p, btn){
   if(!sb || !currentUser){
-    showToast('سجّل الدخول أولًا', 'سجّل دخولك حتى يُربط المنتج بحسابك.');
+    showToast(X('سجّل الدخول أولًا'), X('سجّل دخولك حتى يُربط المنتج بحسابك.'));
     openLoginModal(); return;
   }
   if(_buyBusy) return; _buyBusy = true; if(btn){ btn.disabled = true; btn.textContent = '...'; }
@@ -5218,21 +5292,21 @@ async function buyProduct(p, btn){
       body: JSON.stringify({ product: p.id, code: PROMO ? PROMO.code : undefined })
     });
     const d = await res.json().catch(()=>({}));
-    if(res.status===409){ showToast('تملك هذا المنتج', 'حدّث المتجر لتراه ضمن مشترياتك.'); await loadStore(); return; }
+    if(res.status===409){ showToast(X('تملك هذا المنتج'), X('حدّث المتجر لتراه ضمن مشترياتك.')); await loadStore(); return; }
     if(!res.ok || !d.url){ const er = new Error(d.error || ('http '+res.status)); er.detail = d.detail||''; throw er; }
-    showToast('جارٍ فتح صفحة الدفع', 'يُفعَّل المنتج تلقائيًا بعد نجاح الدفع.');
+    showToast(X('جارٍ فتح صفحة الدفع'), X('يُفعَّل المنتج تلقائيًا بعد نجاح الدفع.'));
     location.href = d.url;
   }catch(e){
     console.warn('buy failed', e);
-    if(handlePromoErr(e)){ showToast('الكود لم يعد صالحًا', 'أُزيل الكود، يمكنك المحاولة بالسعر العادي.'); return; }
-    showToast('تعذّر بدء الدفع', 'رمز الخطأ: ' + String((e&&e.message)||e).slice(0,60) + (e&&e.detail?' — '+String(e.detail).slice(0,80):''));
-  }finally{ _buyBusy = false; if(btn){ btn.disabled = false; btn.textContent = 'اشترِ'; } }
+    if(handlePromoErr(e)){ showToast(X('الكود لم يعد صالحًا'), X('أُزيل الكود، يمكنك المحاولة بالسعر العادي.')); return; }
+    showToast(X('تعذّر بدء الدفع'), X('رمز الخطأ: ') + String((e&&e.message)||e).slice(0,60) + (e&&e.detail?' — '+String(e.detail).slice(0,80):''));
+  }finally{ _buyBusy = false; if(btn){ btn.disabled = false; btn.textContent = X('اشترِ'); } }
 }
 
 /* ---------- الدورات ---------- */
 function videoHTML(url){
   url = String(url||'');
-  if(!/^https:\/\//i.test(url)) return '<div class="store-empty">الفيديو غير متاح بعد.</div>';
+  if(!/^https:\/\//i.test(url)) return '<div class="store-empty">'+X('الفيديو غير متاح بعد.')+'</div>';
   const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
   if(yt) return `<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   if(/\.(mp4|webm|m3u8)(\?|$)/i.test(url)) return `<video controls controlsList="nodownload" playsinline src="${admEsc(url)}"></video>`;
@@ -5240,18 +5314,18 @@ function videoHTML(url){
 }
 async function openFile(p){
   if(!sb || !currentUser){ openLoginModal(); return; }
-  document.getElementById('fileTitle').textContent = p.title;
+  document.getElementById('fileTitle').textContent = pTitle(p);
   const body = document.getElementById('fileBody');
-  body.innerHTML = '<div class="store-empty">جارٍ التحميل…</div>';
+  body.innerHTML = '<div class="store-empty">'+X('جارٍ التحميل…')+'</div>';
   document.getElementById('fileOverlay').classList.remove('hidden');
   try{
     const { data, error } = await sb.from('product_content').select('lessons').eq('product_id', p.id).maybeSingle();
     if(error) throw error;
     const secs = Array.isArray(data && data.lessons) ? data.lessons : [];
-    if(!secs.length){ body.innerHTML = '<div class="store-empty">لا يوجد محتوى بعد. تأكد أنك سجّلت بالحساب الذي اشتريت به.</div>'; return; }
+    if(!secs.length){ body.innerHTML = '<div class="store-empty">'+X('لا يوجد محتوى بعد. تأكد أنك سجّلت بالحساب الذي اشتريت به.')+'</div>'; return; }
     body.innerHTML = secs.map(x=>`<div class="fsec"><h3>${admEsc(x.title||'')}</h3>${x.html||''}</div>`).join('');
     body.scrollTop = 0;
-  }catch(e){ body.innerHTML = '<div class="store-empty">تعذّر تحميل الملف. تأكد أنك سجّلت بالحساب الذي اشتريت به.</div>'; }
+  }catch(e){ body.innerHTML = '<div class="store-empty">'+X('تعذّر تحميل الملف. تأكد أنك سجّلت بالحساب الذي اشتريت به.')+'</div>'; }
 }
 document.getElementById('fileClose').onclick = ()=>{ playClick(); document.getElementById('fileOverlay').classList.add('hidden'); };
 document.getElementById('filePrint').onclick = ()=>{
@@ -5269,9 +5343,9 @@ document.getElementById('libCard').onclick = ()=>{
 };
 async function openCourse(p){
   if(!sb || !currentUser) { openLoginModal(); return; }
-  document.getElementById('courseTitle').textContent = p.title;
+  document.getElementById('courseTitle').textContent = pTitle(p);
   const vid = document.getElementById('courseVideo'), list = document.getElementById('lessonList');
-  vid.innerHTML = '<div class="store-empty">جارٍ التحميل…</div>'; list.innerHTML = '';
+  vid.innerHTML = '<div class="store-empty">'+X('جارٍ التحميل…')+'</div>'; list.innerHTML = '';
   document.getElementById('courseOverlay').classList.remove('hidden');
   let lessons = [];
   try{
@@ -5329,7 +5403,7 @@ function refreshAds(){
     if(box.dataset.done) return;
     box.dataset.done = '1';
     const isDisp = (ADS.display||[]).indexOf(String(slot)) >= 0;
-    box.innerHTML = '<span class="ad-lbl">إعلان</span>' + (isDisp
+    box.innerHTML = '<span class="ad-lbl">'+X('إعلان')+'</span>' + (isDisp
       ? '<ins class="adsbygoogle" style="display:block" data-ad-client="'+ADS.client+'" data-ad-slot="'+slot+'" data-ad-format="auto" data-full-width-responsive="true"></ins>'
       : '<ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="'+ADS.client+'" data-ad-slot="'+slot+'"></ins>');
     try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
@@ -6372,9 +6446,9 @@ function renderMistakes(){
    صفحة Plus
    ========================================================= */
 const NATIONAL_OCCASIONS = [
-  {name:'يوم التأسيس', month:2, day:22},
-  {name:'يوم العلم', month:3, day:11},
-  {name:'اليوم الوطني السعودي', month:9, day:23},
+  {name:'يوم التأسيس', en:'Founding Day', month:2, day:22},
+  {name:'يوم العلم', en:'Flag Day', month:3, day:11},
+  {name:'اليوم الوطني السعودي', en:'Saudi National Day', month:9, day:23},
 ];
 function getActiveOccasion(){
   const now = new Date();
@@ -6427,7 +6501,7 @@ function renderPlusScreen(){
     const pc = Math.max(PROMO.pct, refDiscountActive()?30:0, (plan!=='yearly' && occ)?20:0);
     const disc = Math.round(base*(1-pc/100)*100)/100;
     banner.classList.remove('hidden');
-    banner.innerHTML = `🏷️ كود الخصم: ${pc}% — ${admEsc(PROMO.code)}`;
+    banner.innerHTML = L ? `🏷️ Discount code: ${pc}% off — ${admEsc(PROMO.code)}` : `🏷️ كود الخصم: ${pc}% — ${admEsc(PROMO.code)}`;
     priceTag.innerHTML = `<span class="old-price">${base} ${sarShort}</span><span class="amount" id="priceAmount">${disc}</span> ${sarWord} <span class="per">${plan==='yearly'?perYr:perMo}</span>`;
     ctaBtn.textContent = L ? `Subscribe Now — ${disc} SAR/${plan==='yearly'?'year':'month'} (${pc}% off)` : `اشترك الآن — ${disc} ريال/${plan==='yearly'?'سنويًا':'شهريًا'} (خصم ${pc}%)`;
   } else if(refDiscountActive()){
@@ -6444,7 +6518,7 @@ function renderPlusScreen(){
   } else if(occ){
     const discounted = Math.round(PLUS_BASE_PRICE*0.8);
     banner.classList.remove('hidden');
-    banner.innerHTML = L ? `🎉 20% off for ${occ.name}!` : `🎉 خصم 20% بمناسبة ${occ.name}!`;
+    banner.innerHTML = L ? `🎉 20% off for ${occ.en||occ.name}!` : `🎉 خصم 20% بمناسبة ${occ.name}!`;
     priceTag.innerHTML = `<span class="old-price">${PLUS_BASE_PRICE} ${sarShort}</span><span class="amount" id="priceAmount">${discounted}</span> ${sarWord} <span class="per">${perMo}</span>`;
     ctaBtn.textContent = L ? `Subscribe Now — ${discounted} SAR/month (20% off)` : `اشترك الآن — ${discounted} ريال/شهريًا (خصم 20%)`;
   } else {
