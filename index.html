@@ -6822,7 +6822,7 @@ async function afterLogin(){
       const active = data.plus && (!data.plus_until || new Date(data.plus_until) > new Date());
       let changed = false;
       if(active && !state.plus){ state.plus = true; changed = true; }
-      else if(!active && data.plus_admin_set && state.plus){ state.plus = false; changed = true; }
+      else if(!active && state.plus){ state.plus = false; changed = true; }
       if(changed){ saveState(); renderHome(); renderPlusScreen(); renderProfile(); }
     }
   }catch(e){ console.warn('profile load failed', e); }
@@ -6914,11 +6914,7 @@ function checkPaymentReturn(){
     const params = new URLSearchParams(window.location.search);
     const payId = params.get('id'), payStatus = params.get('status');
     if(payId && payStatus){
-      if(payStatus === 'paid'){
-        state.plus = true;
-        saveState();
-        try{ playSubscribe(); }catch(e){} // فشل الصوت لا يجب أن يمنع تفعيل الاشتراك أو تنظيف الرابط
-      }
+      // لا يُفعَّل Plus من الرابط أبدًا: التفعيل يتم فقط من الخادم بعد تأكيد الدفع
       // ننظّف الرابط حتى لا يُعاد تفعيل نفس العملية عند تحديث الصفحة
       const clean = window.location.href.split('?')[0];
       window.history.replaceState({}, document.title, clean);
