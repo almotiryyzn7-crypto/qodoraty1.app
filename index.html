@@ -675,6 +675,7 @@
       <div class="settings-row" id="adminRow" style="display:none;"><span class="settings-row-label"><span class="settings-ic" style="background:rgba(139,124,246,.16);"><svg viewBox="0 0 24 24" fill="none" stroke="#8B7CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5c0 5-3.4 8.7-8 10.5-4.6-1.8-8-5.5-8-10.5v-5z"/></svg></span><span>لوحة الإدارة</span></span><button class="btn-ghost" id="adminOpenBtn">فتح</button></div>
       <div class="settings-row"><span class="settings-row-label"><span class="settings-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8B7CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9"/><polyline points="3 4 3 12 11 12"/></svg></span><span data-i18n="resetProgress">إعادة ضبط التقدم</span></span><button class="btn-ghost" id="resetBtn" data-i18n="reset">إعادة ضبط</button></div>
       <div class="settings-row"><span class="settings-row-label"><span class="settings-ic" style="background:rgba(120,120,120,.16);"><svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--text);"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span><span data-i18n="followX">تابعنا على X</span></span><button class="btn-ghost" id="supportXBtn" data-i18n="open">فتح</button></div>
+<div class="settings-row"><span class="settings-row-label"><span class="settings-ic" style="background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4);"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></span><span data-i18n="followIG">تابعنا على إنستغرام</span></span><button class="btn-ghost" id="supportIGBtn" data-i18n="open">فتح</button></div>
       <div class="settings-row"><span class="settings-row-label"><span class="settings-ic" style="background:rgba(37,211,102,.16);"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2c-5.52 0-10 4.48-10 10 0 1.77.46 3.45 1.26 4.9L2 22l5.25-1.38A9.95 9.95 0 0012.04 22c5.52 0 10-4.48 10-10s-4.48-10-10-10zm0 18.2c-1.6 0-3.1-.43-4.4-1.18l-.32-.19-3.12.82.83-3.04-.2-.31A8.17 8.17 0 013.84 12c0-4.53 3.68-8.2 8.2-8.2 4.53 0 8.2 3.68 8.2 8.2 0 4.53-3.68 8.2-8.2 8.2zm4.5-6.14c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.78.96-.14.17-.29.19-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.08.14-1.17-.06-.1-.23-.16-.48-.28z"/></svg></span><span data-i18n="contactWa">تواصل عبر واتساب</span></span><button class="btn-ghost" id="supportWaBtn" data-i18n="open">فتح</button></div>
       <div class="settings-row"><span class="settings-row-label"><span class="settings-ic" style="background:rgba(232,184,75,.16);"><svg viewBox="0 0 24 24" fill="none" stroke="#E8B84B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span data-i18n="contactEmail">تواصل عبر الإيميل</span></span><button class="btn-ghost" id="supportEmailBtn" data-i18n="open">فتح</button></div>
       <div class="settings-row"><span class="settings-row-label"><span class="settings-ic" style="background:rgba(120,120,120,.16);"><svg viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5c0 5-3.4 8.7-8 10.5-4.6-1.8-8-5.5-8-10.5v-5z"/><path d="M9 12l2 2 4-4"/></svg></span><span data-i18n="privacyPolicy">سياسة الخصوصية</span></span><button class="btn-ghost" id="privacyPolicyBtn" data-i18n="open">فتح</button></div>
@@ -4428,6 +4429,7 @@ const I18N = {
   resetProgress:  {ar:'إعادة ضبط التقدم', en:'Reset Progress'},
   reset:          {ar:'إعادة ضبط', en:'Reset'},
   followX:        {ar:'تابعنا على X', en:'Follow us on X'},
+  followIG:       {ar:'تابعنا على إنستغرام', en:'Follow us on Instagram'},
   contactWa:      {ar:'تواصل عبر واتساب', en:'Contact via WhatsApp'},
   shareApp:       {ar:'شارك التطبيق', en:'Share the App'},
   share:          {ar:'مشاركة', en:'Share'},
@@ -6405,6 +6407,10 @@ document.getElementById('resetBtn').onclick = ()=>{
 document.getElementById('supportXBtn').onclick = ()=>{
   playClick();
   window.open('https://x.com/qodorattahkmi', '_blank', 'noopener');
+};
+document.getElementById('supportIGBtn').onclick = ()=>{
+  playClick();
+  window.open('https://www.instagram.com/qodoraty1', '_blank', 'noopener');
 };
 document.getElementById('privacyPolicyBtn').onclick = ()=>{
   playClick();
