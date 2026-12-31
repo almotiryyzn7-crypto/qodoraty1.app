@@ -5159,6 +5159,7 @@ function pDesc(p){
 }
 function kindOf(p){ return p.kind==='course' ? (p.sub==='file' ? 'file' : 'course') : (p.sub||'item'); }
 async function loadStore(){
+  if(!sb){ try{ await ensureSb(); }catch(e){} }
   if(!sb) { renderStore(); return; }
   try{
     const { data, error } = await sb.from('products').select('id,kind,sub,title,description,price,icon,meta').eq('active',true).order('sort');
